@@ -90,6 +90,30 @@
     "SimctlAddMedia": {
       "display_name": "Ajouter des médias au simulateur iOS",
       "description": "Injecte des photos ou vidéos directement dans la galerie du simulateur iOS"
+    },
+    "MobileTransferFile": {
+      "display_name": "Transférer un fichier mobile",
+      "description": "Transfert bidirectionnel de fichiers ou dossiers entre le PC et le mobile"
+    },
+    "MobileDumpUI": {
+      "display_name": "Extraire la hiérarchie UI",
+      "description": "Capture l'arborescence XML des éléments UI et leurs coordonnées Bounds"
+    },
+    "MobileTapElement": {
+      "display_name": "Appuyer sur un élément UI",
+      "description": "Analyse l'arborescence UI, recherche l'élément par texte/ID et clique au centre"
+    },
+    "MobileClipboard": {
+      "display_name": "Gérer le presse-papier mobile",
+      "description": "Lit ou définit le contenu texte du presse-papier système sur le mobile"
+    },
+    "MobileOrientation": {
+      "display_name": "Changer l'orientation de l'écran",
+      "description": "Bascule l'orientation de l'écran entre portrait, paysage ou rotation automatique"
+    },
+    "SimctlPower": {
+      "display_name": "Contrôle d'alimentation du simulateur iOS",
+      "description": "Démarre ou éteint le simulateur iOS sur l'hôte macOS"
     }
   }
 }

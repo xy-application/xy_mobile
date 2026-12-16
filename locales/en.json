@@ -90,6 +90,30 @@
     "SimctlAddMedia": {
       "display_name": "Add Media to iOS Simulator",
       "description": "Inject photos or videos from host computer directly into iOS simulator photo library"
+    },
+    "MobileTransferFile": {
+      "display_name": "Transfer Mobile File",
+      "description": "Bi-directional file and directory transfer between host computer and mobile device storage"
+    },
+    "MobileDumpUI": {
+      "display_name": "Dump UI Hierarchy",
+      "description": "Capture and dump current application UI element node tree XML and bounds coordinates"
+    },
+    "MobileTapElement": {
+      "display_name": "Tap UI Element",
+      "description": "Auto dump current screen UI, locate matching element node by text/ID, and tap bounds center"
+    },
+    "MobileClipboard": {
+      "display_name": "Mobile Clipboard Operations",
+      "description": "Read or set system clipboard text content on target mobile device or emulator"
+    },
+    "MobileOrientation": {
+      "display_name": "Set Screen Orientation",
+      "description": "Set or switch screen display orientation between portrait, landscape, or auto-rotate"
+    },
+    "SimctlPower": {
+      "display_name": "iOS Simulator Power Control",
+      "description": "Boot or shutdown target iOS simulator instance on macOS host"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_mobile",
   "name": "手机与安卓模拟器 (Mobile & Emulator)",
-  "version": "0.51.0",
+  "version": "0.56.0",
   "group": "Mobile",
   "group_icon": "📱",
   "description": "提供连接雷电/MuMu等模拟器与真机、屏幕点击、滑动翻页、文字输入、极速截屏与 App 安装管理等功能",
@@ -31,6 +31,7 @@
           "name": "auto_connect",
           "display_name": "自动扫描并连接模拟器端口",
           "intrinsic_type": "boolean",
+          "group": "设备发现",
           "default_type": "boolean",
           "default_value": "true",
           "presets": [
@@ -42,7 +43,8 @@
         {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "设备发现",
           "default_type": "string",
           "default_value": "mobile_devices",
           "presets": [
@@ -51,7 +53,32 @@
           "description": "存储发现设备 JSON 数组的上下文变量名"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "获取设备列表",
+        "扫描模拟器",
+        "发现安卓设备",
+        "连接雷电模拟器",
+        "获取手机连接",
+        "獲取設備列表",
+        "掃描模擬器",
+        "發現安卓設備",
+        "get mobile devices",
+        "scan emulators",
+        "list android devices",
+        "discover connected devices",
+        "list adb devices",
+        "モバイルデバイス取得",
+        "エミュレータ検出",
+        "接続端末一覧",
+        "모바일 장치 목록",
+        "에뮬레이터 검색",
+        "연결된 기기 조회",
+        "Mobilgeräte abrufen",
+        "Emulatoren scannen",
+        "obtenir appareils mobiles",
+        "scanner émulateurs"
+      ]
     },
     {
       "tag": "MobileTap",
@@ -68,13 +95,17 @@
         "按压",
         "android",
         "ios",
-        "模拟器"
+        "模拟器",
+        "longpress",
+        "长按"
       ],
       "fields": [
         {
           "name": "device",
           "display_name": "目标设备 (Device Serial)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备设置",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -89,7 +120,9 @@
         {
           "name": "xy",
           "display_name": "点击坐标 (X, Y)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "触摸坐标",
           "default_type": "string",
           "default_value": "500, 500",
           "presets": [
@@ -104,6 +137,7 @@
           "name": "count",
           "display_name": "点击次数",
           "intrinsic_type": "number",
+          "group": "点击类型",
           "default_type": "number",
           "default_value": "1",
           "presets": [
@@ -113,7 +147,43 @@
           "description": "连续点击次数，默认为 1（单击），设置为 2 时执行双击"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "屏幕点击",
+        "手机屏幕触摸",
+        "模拟器点击",
+        "触屏点击",
+        "坐标点击",
+        "长按屏幕",
+        "屏幕點擊",
+        "手機屏幕觸摸",
+        "模擬器點擊",
+        "長按屏幕",
+        "mobile tap",
+        "touch screen click",
+        "emulator tap",
+        "long press screen",
+        "click coordinates",
+        "screen touch",
+        "画面タップ",
+        "タッチ操作",
+        "長押し操作",
+        "エミュレータタップ",
+        "座標クリック",
+        "화면 탭",
+        "터치 스크린 클릭",
+        "길게 누르기",
+        "에뮬레이터 탭",
+        "좌표 터치",
+        "Bildschirm tippen",
+        "Mobile Klick",
+        "Langer Druck",
+        "Emulator tippen",
+        "toucher écran",
+        "clic tactile",
+        "pression longue",
+        "taper émulateur"
+      ]
     },
     {
       "tag": "MobileSwipe",
@@ -136,7 +206,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备设置",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -149,7 +221,9 @@
         {
           "name": "from_xy",
           "display_name": "起始坐标 (X1, Y1)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "滑动手势",
           "default_type": "string",
           "default_value": "500, 800",
           "presets": [
@@ -162,7 +236,9 @@
         {
           "name": "to_xy",
           "display_name": "终止坐标 (X2, Y2)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "滑动手势",
           "default_type": "string",
           "default_value": "500, 200",
           "presets": [
@@ -175,7 +251,8 @@
         {
           "name": "duration_ms",
           "display_name": "滑动耗时 (毫秒)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
+          "group": "滑动手势",
           "default_type": "number",
           "default_value": "300",
           "presets": [
@@ -187,7 +264,33 @@
           "description": "从起点移动到终点所经历的手势持续时间（毫秒），耗时越长越接近慢速拖拽"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "滑动屏幕",
+        "手机屏幕滑动",
+        "模拟器滑动翻页",
+        "拖动屏幕",
+        "手势滑动",
+        "滑動屏幕",
+        "手機屏幕滑動",
+        "模擬器滑動翻頁",
+        "拖動屏幕",
+        "mobile swipe",
+        "swipe screen",
+        "emulator scroll",
+        "drag screen",
+        "slide gesture",
+        "画面スワイプ",
+        "スクロール操作",
+        "エミュレータスライド",
+        "화면 스와이프",
+        "스크롤 동작",
+        "에뮬레이터 슬라이드",
+        "Bildschirm wischen",
+        "Mobile Scrollen",
+        "glisser écran",
+        "balayer écran"
+      ]
     },
     {
       "tag": "MobileInput",
@@ -209,7 +312,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备设置",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -220,7 +325,9 @@
         {
           "name": "text",
           "display_name": "输入文本",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "文本输入",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -234,6 +341,7 @@
           "name": "clear_before",
           "display_name": "输入前清空内容",
           "intrinsic_type": "boolean",
+          "group": "文本输入",
           "default_type": "boolean",
           "default_value": "false",
           "presets": [
@@ -243,7 +351,33 @@
           "description": "若为 true，则在输入新文本前自动模拟退格删除已有内容"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "输入文本",
+        "手机文字输入",
+        "模拟器输入文本",
+        "输入内容",
+        "键盘打字",
+        "輸入文本",
+        "手機文字輸入",
+        "模擬器輸入文本",
+        "鍵盤打字",
+        "mobile input",
+        "input text",
+        "type text",
+        "mobile keyboard input",
+        "send text to phone",
+        "テキスト入力",
+        "文字入力",
+        "キーボード入力",
+        "텍스트 입력",
+        "키보드 입력",
+        "문자 입력",
+        "Text eingeben",
+        "Tastatureingabe",
+        "saisir texte",
+        "entrée clavier"
+      ]
     },
     {
       "tag": "MobileScreenCap",
@@ -265,7 +399,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备与保存",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -278,7 +414,8 @@
         {
           "name": "save_path",
           "display_name": "保存本地路径 (可选)",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "设备与保存",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -290,7 +427,8 @@
         {
           "name": "output_alias",
           "display_name": "输出 Base64 变量名",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "设备与保存",
           "default_type": "string",
           "default_value": "screen_image",
           "presets": [
@@ -299,7 +437,32 @@
           "description": "接收 Base64 编码图片数据的上下文变量名"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "手机截屏",
+        "模拟器截图",
+        "屏幕快照",
+        "极速截屏",
+        "抓取手机画面",
+        "手機截屏",
+        "模擬器截圖",
+        "極速截屏",
+        "mobile screencap",
+        "take screenshot",
+        "capture phone screen",
+        "emulator screenshot",
+        "save screen image",
+        "画面キャプチャ",
+        "スクリーンショット",
+        "エミュレータ画面保存",
+        "화면 캡처",
+        "스크린샷",
+        "에뮬레이터 화면 저장",
+        "Bildschirmfoto aufnehmen",
+        "Screenshot erstellen",
+        "capture d'écran mobile",
+        "prendre capture"
+      ]
     },
     {
       "tag": "MobileStartApp",
@@ -321,7 +484,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备与应用",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -334,7 +499,9 @@
         {
           "name": "package_name",
           "display_name": "应用包名 / Bundle ID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备与应用",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -349,7 +516,8 @@
         {
           "name": "activity",
           "display_name": "页面类名 (仅 Android 可选)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "启动控制",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -362,6 +530,7 @@
           "name": "stop_first",
           "display_name": "启动前先强制关闭",
           "intrinsic_type": "boolean",
+          "group": "启动控制",
           "default_type": "boolean",
           "default_value": "false",
           "presets": [
@@ -371,7 +540,32 @@
           "description": "若为 true，在启动前先强行关闭已有后台进程以保证冷启动状态"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "启动应用",
+        "打开手机APP",
+        "运行安卓程序",
+        "冷启动App",
+        "打开微信",
+        "啟動應用",
+        "打開手機APP",
+        "運行安卓程序",
+        "冷啟動App",
+        "start mobile app",
+        "launch app",
+        "run android application",
+        "open package",
+        "アプリ起動",
+        "アプリ実行",
+        "モバイルアプリ開始",
+        "앱 실행",
+        "모바일 앱 열기",
+        "어플리케이션 시작",
+        "App starten",
+        "Mobile App öffnen",
+        "lancer application",
+        "démarrer app"
+      ]
     },
     {
       "tag": "MobileStopApp",
@@ -394,7 +588,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "应用控制",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -405,7 +601,9 @@
         {
           "name": "package_name",
           "display_name": "应用包名 / Bundle ID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "应用控制",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -416,7 +614,32 @@
           "description": "需要停止的目标应用 Package Name 或 iOS Bundle ID"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "关闭应用",
+        "强行停止App",
+        "终止手机程序",
+        "结束后台应用",
+        "关停App",
+        "關閉應用",
+        "強行停止App",
+        "終止手機程序",
+        "結束後台應用",
+        "stop mobile app",
+        "kill app",
+        "terminate application",
+        "force stop package",
+        "アプリ停止",
+        "アプリ終了",
+        "バックグラウンド終了",
+        "앱 종료",
+        "모바일 앱 정지",
+        "강제 종료",
+        "App beenden",
+        "Anwendung stoppen",
+        "arrêter application",
+        "fermer app"
+      ]
     },
     {
       "tag": "MobileInstall",
@@ -438,7 +661,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "安装应用",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -449,7 +674,9 @@
         {
           "name": "app_path",
           "display_name": "安装包文件路径",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "安装应用",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -459,7 +686,32 @@
           "description": "待安装的应用包在本地计算机上的绝对或相对路径"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "安装应用",
+        "安装APK",
+        "推送安装包",
+        "安装iOS应用",
+        "静默安装App",
+        "安裝應用",
+        "安裝APK",
+        "推送安裝包",
+        "安裝iOS應用",
+        "install mobile app",
+        "install apk",
+        "sideload package",
+        "install ipa",
+        "アプリインストール",
+        "APKインストール",
+        "パッケージ導入",
+        "패키지 설치",
+        "APK 설치",
+        "모바일 앱 설치",
+        "App installieren",
+        "APK installieren",
+        "installer application",
+        "installer fichier APK"
+      ]
     },
     {
       "tag": "MobileUninstall",
@@ -479,7 +731,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "卸载应用",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -490,7 +744,9 @@
         {
           "name": "package_name",
           "display_name": "应用包名 / Bundle ID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "卸载应用",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -499,7 +755,32 @@
           "description": "待卸载的应用 Package Name 或 Bundle Identifier"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "卸载应用",
+        "卸载APK",
+        "删除手机App",
+        "清理残留应用",
+        "移除安装包",
+        "卸載應用",
+        "卸載APK",
+        "刪除手機App",
+        "清理殘留應用",
+        "uninstall mobile app",
+        "remove apk",
+        "delete package",
+        "purge app",
+        "アプリアンインストール",
+        "アプリ削除",
+        "パッケージアンインストール",
+        "앱 삭제",
+        "앱 제거",
+        "모바일 앱 언인스톨",
+        "App deinstallieren",
+        "Paket entfernen",
+        "désinstaller application",
+        "supprimer app"
+      ]
     },
     {
       "tag": "MobilePackages",
@@ -520,7 +801,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "包名列表",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -532,6 +815,7 @@
           "name": "third_party_only",
           "display_name": "仅列出第三方应用",
           "intrinsic_type": "boolean",
+          "group": "包名列表",
           "default_type": "boolean",
           "default_value": "true",
           "presets": [
@@ -543,7 +827,8 @@
         {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "包名列表",
           "default_type": "string",
           "default_value": "installed_packages",
           "presets": [
@@ -552,7 +837,464 @@
           "description": "存储包名 JSON 数组的上下文变量名"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "获取已安装应用",
+        "应用列表",
+        "包名查询",
+        "查询第三方应用",
+        "手机应用清单",
+        "獲取已安裝應用",
+        "應用列表",
+        "包名查詢",
+        "查詢第三方應用",
+        "list installed packages",
+        "get app list",
+        "query third party packages",
+        "package names",
+        "インストール済みアプリ一覧",
+        "パッケージ一覧取得",
+        "導入アプリ検索",
+        "설치된 앱 목록",
+        "패키지 목록 조회",
+        "앱 리스트",
+        "Installierte Pakete auflisten",
+        "App-Liste abrufen",
+        "lister applications installées",
+        "obtenir liste des paquets"
+      ]
+    },
+    {
+      "tag": "MobileTransferFile",
+      "display_name": "移动端文件传输 (Transfer File)",
+      "icon": "📁",
+      "platforms": "Android",
+      "description": "在电脑本地与移动设备存储目录之间双向传输文件或文件夹",
+      "keywords": [
+        "file",
+        "transfer",
+        "push",
+        "pull",
+        "upload",
+        "download",
+        "文件传输",
+        "上传",
+        "下载",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备与方向",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "direction",
+          "display_name": "传输方向",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备与方向",
+          "default_type": "string",
+          "default_value": "push",
+          "presets": [
+            "push",
+            "pull"
+          ],
+          "description": "传输方向，push (上传至设备) 或 pull (从设备下载)"
+        },
+        {
+          "name": "local_path",
+          "display_name": "电脑本地路径",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "文件路径",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "PC 宿主机文件或文件夹路径"
+        },
+        {
+          "name": "remote_path",
+          "display_name": "手机设备路径",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "文件路径",
+          "default_type": "string",
+          "default_value": "/sdcard/Download/",
+          "presets": [
+            "/sdcard/Download/"
+          ],
+          "description": "移动设备内部存储路径"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "传输文件",
+        "上传文件到手机",
+        "从手机下载文件",
+        "复制文件到设备",
+        "傳輸文件",
+        "上傳文件到手機",
+        "從手機下載文件",
+        "複製文件到設備",
+        "transfer file",
+        "push file to device",
+        "pull file from device",
+        "upload download mobile file",
+        "ファイル転送",
+        "デバイスへ送信",
+        "端末から取得",
+        "파일 전송",
+        "기기로 파일 업로드",
+        "기기에서 파일 다운로드",
+        "Datei übertragen",
+        "Datei senden und empfangen",
+        "transférer fichier",
+        "copier fichier mobile"
+      ]
+    },
+    {
+      "tag": "MobileDumpUI",
+      "display_name": "导出 UI 布局树 (Dump UI Hierarchy)",
+      "icon": "🌴",
+      "platforms": "Android",
+      "description": "抓取并转储当前应用程序界面的控件节点层次与 Bounds 矩形坐标结构",
+      "keywords": [
+        "dump",
+        "ui",
+        "hierarchy",
+        "xml",
+        "布局树",
+        "转储界面",
+        "控件树",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "转储选项",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "转储选项",
+          "default_type": "string",
+          "default_value": "ui_hierarchy",
+          "presets": [
+            "ui_hierarchy"
+          ],
+          "description": "存储 UI 节点 XML 字符串的上下文变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "导出界面布局树",
+        "转储UI控件树",
+        "抓取屏幕节点",
+        "获取UI XML",
+        "導出界面佈局樹",
+        "轉儲UI控件樹",
+        "dump ui hierarchy",
+        "dump window xml",
+        "get ui tree",
+        "capture ui bounds",
+        "UIツリー取得",
+        "レイアウトダンプ",
+        "画面ノード解析",
+        "UI 트리 덤프",
+        "화면 레이아웃 추출",
+        "UI-Hierarchie auslesen",
+        "extraire arbre UI"
+      ]
+    },
+    {
+      "tag": "MobileTapElement",
+      "display_name": "点击 UI 元素 (Tap Element)",
+      "icon": "🎯",
+      "platforms": "Android",
+      "description": "自动转储当前界面并匹配指定文本/ID/属性的控件节点，智能计算中心点并点击",
+      "keywords": [
+        "tap",
+        "element",
+        "click",
+        "find",
+        "点击元素",
+        "查找控件",
+        "元素定位",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "查找与点击",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "selector_type",
+          "display_name": "匹配类型",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "查找与点击",
+          "default_type": "string",
+          "default_value": "text",
+          "presets": [
+            "text",
+            "resource_id",
+            "content_desc"
+          ],
+          "description": "匹配模式，text (文本包含), resource_id (控件ID) 或 content_desc (描述)"
+        },
+        {
+          "name": "selector_value",
+          "display_name": "匹配查找文本 / ID",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "查找与点击",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "待匹配的目标文本、控件 ID 或无障碍描述字符串"
+        },
+        {
+          "name": "index",
+          "display_name": "匹配节点序号",
+          "intrinsic_type": "number",
+          "group": "查找与点击",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1"
+          ],
+          "description": "当匹配到多个相同节点时的选择索引 (默认为 0 匹配首个)"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "点击UI元素",
+        "查找控件并点击",
+        "根据文本点击按钮",
+        "根据ID点击控件",
+        "點擊UI元素",
+        "查找控件並點擊",
+        "tap ui element",
+        "click element by text",
+        "find element by resource id",
+        "locate and tap node",
+        "要素クリック",
+        "テキストでボタン押下",
+        "ID指定クリック",
+        "요소 클릭",
+        "텍스트로 버튼 클릭",
+        "아이디로 요소 터치",
+        "Element klicken",
+        "Schaltfläche nach Text tippen",
+        "cliquer élément UI",
+        "trouver et appuyer bouton"
+      ]
+    },
+    {
+      "tag": "MobileClipboard",
+      "display_name": "剪贴板操作 (Mobile Clipboard)",
+      "icon": "📋",
+      "platforms": "Android",
+      "description": "读取或设置手机与模拟器的系统剪贴板文本内容",
+      "keywords": [
+        "clipboard",
+        "copy",
+        "paste",
+        "get",
+        "set",
+        "剪贴板",
+        "复制",
+        "粘贴",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "剪贴板",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "action",
+          "display_name": "操作类型",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "MobileClipboardAction",
+          "required": true,
+          "group": "剪贴板",
+          "default_value": "get",
+          "presets": [
+            "get",
+            "set"
+          ],
+          "description": "剪贴板操作，get (读取) 或 set (写入)"
+        },
+        {
+          "name": "text",
+          "display_name": "待写入文本",
+          "intrinsic_type": "String",
+          "group": "剪贴板",
+          "visible_if": {
+            "field": "action",
+            "one_of": [
+              "set"
+            ]
+          },
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "action 为 set 时写入剪贴板的字符串内容"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "剪贴板",
+          "visible_if": {
+            "field": "action",
+            "one_of": [
+              "get"
+            ]
+          },
+          "default_type": "string",
+          "default_value": "clipboard_text",
+          "presets": [
+            "clipboard_text"
+          ],
+          "description": "action 为 get 时接收剪贴板文本的变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "剪贴板操作",
+        "读取手机剪贴板",
+        "写入剪贴板",
+        "获取粘贴板内容",
+        "剪貼板操作",
+        "讀取手機剪貼板",
+        "寫入剪貼板",
+        "mobile clipboard",
+        "get mobile clipboard",
+        "set mobile clipboard",
+        "copy paste phone text",
+        "クリップボード操作",
+        "クリップボード取得",
+        "クリップボード设置",
+        "클립보드 읽기 쓰기",
+        "클립보드 가져오기",
+        "클립보드 설정",
+        "Zwischenablage auslesen",
+        "Zwischenablage setzen",
+        "presse-papier mobile",
+        "copier coller mobile"
+      ]
+    },
+    {
+      "tag": "MobileOrientation",
+      "display_name": "屏幕方向切换 (Set Orientation)",
+      "icon": "🔄",
+      "platforms": "Android",
+      "description": "设置或切换移动设备与模拟器的屏幕显示方向（横屏/竖屏/自动旋转）",
+      "keywords": [
+        "orientation",
+        "screen",
+        "rotation",
+        "rotate",
+        "portrait",
+        "landscape",
+        "屏幕方向",
+        "横屏",
+        "竖屏",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "方向设置",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "orientation",
+          "display_name": "屏幕方向",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "方向设置",
+          "default_type": "string",
+          "default_value": "portrait",
+          "presets": [
+            "portrait",
+            "landscape",
+            "auto"
+          ],
+          "description": "屏幕方向，portrait (竖屏), landscape (横屏) 或 auto (自动)"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "切换屏幕方向",
+        "设置手机横屏",
+        "设置手机竖屏",
+        "旋转屏幕",
+        "切換屏幕方向",
+        "設置手機橫屏",
+        "設置手機豎屏",
+        "set screen orientation",
+        "switch portrait landscape",
+        "rotate mobile display",
+        "画面回転",
+        "横画面切り替え",
+        "縦画面設定",
+        "화면 방향 전환",
+        "가로 모드 설정",
+        "세로 모드 설정",
+        "Bildschirm ausrichten",
+        "Hochformat Querformat umschalten",
+        "changer orientation écran"
+      ]
     },
     {
       "tag": "AdbShell",
@@ -573,7 +1315,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "Shell 指令",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -584,7 +1328,9 @@
         {
           "name": "command",
           "display_name": "Shell 命令",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "Shell 指令",
           "default_type": "string",
           "default_value": "getprop ro.build.version.release",
           "presets": [
@@ -598,7 +1344,8 @@
         {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "Shell 指令",
           "default_type": "string",
           "default_value": "shell_output",
           "presets": [
@@ -607,7 +1354,30 @@
           "description": "保存命令执行回显文本的上下文变量名"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "执行ADB命令",
+        "ADB终端执行",
+        "安卓Shell指令",
+        "后台终端执行",
+        "ADB Shell",
+        "執行ADB命令",
+        "ADB終端執行",
+        "adb shell command",
+        "execute adb shell",
+        "run android shell",
+        "cli terminal on device",
+        "ADBシェル実行",
+        "Androidコマンド送信",
+        "シェルスクリプト実行",
+        "ADB 쉘 명령 실행",
+        "안드로이드 쉘 실행",
+        "터미널 명령 전송",
+        "ADB-Shell ausführen",
+        "Android-Befehl senden",
+        "exécuter shell ADB",
+        "commande terminal Android"
+      ]
     },
     {
       "tag": "AdbKey",
@@ -631,7 +1401,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "按键事件",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -642,7 +1414,9 @@
         {
           "name": "key_code",
           "display_name": "按键名称 / KeyCode",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "按键事件",
           "default_type": "string",
           "default_value": "BACK",
           "presets": [
@@ -658,7 +1432,32 @@
           "description": "系统按键枚举代码（如 BACK=返回, HOME=主页, APP_SWITCH=多任务列表）或整数键值"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "发送按键事件",
+        "模拟物理按键",
+        "返回键",
+        "Home键",
+        "电源键",
+        "發送按鍵事件",
+        "模擬物理按鍵",
+        "返回鍵",
+        "主頁鍵",
+        "send keyevent",
+        "simulate hardware button",
+        "press home key",
+        "press back key",
+        "キーイベント送信",
+        "物理ボタン模擬",
+        "戻るキー",
+        "홈버튼 입력",
+        "키 이벤트 전송",
+        "뒤로가기 키 입력",
+        "Tastenereignis senden",
+        "Home-Taste drücken",
+        "envoyer événement touche",
+        "simuler bouton physique"
+      ]
     },
     {
       "tag": "AdbPush",
@@ -679,7 +1478,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "推送目标",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -690,7 +1491,9 @@
         {
           "name": "local_path",
           "display_name": "本地源文件路径",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "路径设置",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -702,7 +1505,9 @@
         {
           "name": "remote_path",
           "display_name": "设备目标路径",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "路径设置",
           "default_type": "string",
           "default_value": "/sdcard/Download/",
           "presets": [
@@ -713,7 +1518,32 @@
           "description": "Android 存储卡或设备中的存放绝对路径"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "推送文件到手机",
+        "传输文件至安卓",
+        "ADB上传文件",
+        "拷贝文件到手机",
+        "推送图片文件",
+        "推送文件到手機",
+        "傳輸文件至安卓",
+        "ADB上傳文件",
+        "拷貝文件到手機",
+        "adb push file",
+        "upload file to android",
+        "transfer file to phone",
+        "copy to sdcard",
+        "ファイル端末送信",
+        "ADBファイル転送",
+        "スマホへファイル転送",
+        "스마트폰으로 파일 복사",
+        "ADB 파일 전송",
+        "파일 푸시",
+        "Datei an Gerät senden",
+        "ADB Datei übertragen",
+        "pousser fichier vers appareil",
+        "transférer fichier sur téléphone"
+      ]
     },
     {
       "tag": "AdbPull",
@@ -734,7 +1564,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "拉取目标",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -745,7 +1577,9 @@
         {
           "name": "remote_path",
           "display_name": "设备端源文件路径",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "路径设置",
           "default_type": "string",
           "default_value": "/sdcard/Download/test.txt",
           "presets": [
@@ -757,7 +1591,9 @@
         {
           "name": "local_path",
           "display_name": "本地保存路径",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "路径设置",
           "default_type": "string",
           "default_value": "./downloaded.txt",
           "presets": [
@@ -767,7 +1603,32 @@
           "description": "保存到本地计算机的路径"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "从手机拉取文件",
+        "下载手机文件",
+        "ADB下载文件",
+        "导出手机文件",
+        "拉取相册照片",
+        "從手機拉取文件",
+        "下載手機文件",
+        "ADB下載文件",
+        "導出手機文件",
+        "adb pull file",
+        "download file from android",
+        "fetch file from phone",
+        "pull from sdcard",
+        "端末からファイル取得",
+        "ADBファイルダウンロード",
+        "スマホからファイル保存",
+        "기기에서 파일 가져오기",
+        "스마트폰 파일 다운로드",
+        "파일 풀",
+        "Datei von Gerät empfangen",
+        "ADB Datei herunterladen",
+        "extraire fichier de l'appareil",
+        "télécharger fichier depuis mobile"
+      ]
     },
     {
       "tag": "AdbForward",
@@ -789,7 +1650,9 @@
         {
           "name": "device",
           "display_name": "目标设备",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "端口转发",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -800,7 +1663,9 @@
         {
           "name": "local_port",
           "display_name": "本地端口 (Host Socket)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "端口转发",
           "default_type": "string",
           "default_value": "tcp:8080",
           "presets": [
@@ -813,7 +1678,9 @@
         {
           "name": "remote_port",
           "display_name": "设备端口 (Remote Socket)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "端口转发",
           "default_type": "string",
           "default_value": "tcp:8080",
           "presets": [
@@ -824,7 +1691,30 @@
           "description": "Android 目标端转发的端口定义，如 'tcp:8080'"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "ADB端口转发",
+        "转发手机端口",
+        "建立TCP端口隧道",
+        "端口重定向",
+        "局域网调试转发",
+        "ADB端口轉發",
+        "轉發手機端口",
+        "adb port forward",
+        "forward tcp port",
+        "reverse port mapping",
+        "port redirection",
+        "ポートフォワーディング",
+        "ADBポート転送",
+        "TCPポートマッピング",
+        "포트 포워딩",
+        "ADB 포트 터널링",
+        "TCP 포트 리디렉션",
+        "Portweiterleitung ADB",
+        "TCP-Port weiterleiten",
+        "redirection de port ADB",
+        "transférer port TCP"
+      ]
     },
     {
       "tag": "AdbConnect",
@@ -847,7 +1737,9 @@
         {
           "name": "address",
           "display_name": "网络地址与端口",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "网络地址",
           "default_type": "string",
           "default_value": "127.0.0.1:16384",
           "presets": [
@@ -861,7 +1753,32 @@
           "description": "目标 IP:Port 组合字符串（如 '127.0.0.1:16384'）"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "无线连接ADB",
+        "网络连接安卓",
+        "连接远程模拟器",
+        "连接IP端口ADB",
+        "WIFI连接手机",
+        "無線連接ADB",
+        "網絡連接安卓",
+        "連接遠程模擬器",
+        "WIFI連接手機",
+        "adb wireless connect",
+        "connect over wifi",
+        "connect remote adb port",
+        "remote emulator connect",
+        "ワイヤレスADB接続",
+        "リモート端末接続",
+        "ネットワークデバッグ接続",
+        "무선 ADB 연결",
+        "원격 기기 연결",
+        "네트워크 ADB 접속",
+        "Drahtlos ADB verbinden",
+        "Netzwerk-ADB verbinden",
+        "connexion ADB sans fil",
+        "connecter appareil réseau"
+      ]
     },
     {
       "tag": "AdbRestartServer",
@@ -883,7 +1800,8 @@
         {
           "name": "diagnose_device",
           "display_name": "重启后诊断设备 (可选)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "自愈服务",
           "default_type": "string",
           "default_value": "auto",
           "presets": [
@@ -893,7 +1811,32 @@
           "description": "服务重启完成后自动验证其连接状态与 USB 授权情况的目标设备"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "重启ADB服务",
+        "重启ADB Server",
+        "恢复ADB连接",
+        "修复ADB假死",
+        "诊断ADB环境",
+        "重啟ADB服務",
+        "重啟ADB Server",
+        "恢復ADB連接",
+        "修復ADB假死",
+        "restart adb server",
+        "kill and restart adb",
+        "recover adb connection",
+        "diagnose adb device",
+        "ADBサーバー再起動",
+        "ADB接続復旧",
+        "ADBサービス再開",
+        "ADB 서버 재시작",
+        "ADB 연결 복구",
+        "ADB 서비스 자가치유",
+        "ADB-Server neu starten",
+        "ADB Verbindung reparieren",
+        "redémarrer serveur ADB",
+        "réparer connexion ADB"
+      ]
     },
     {
       "tag": "SimctlBoot",
@@ -915,7 +1858,9 @@
         {
           "name": "device",
           "display_name": "目标模拟器 UDID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "模拟器设置",
           "default_type": "string",
           "default_value": "booted",
           "presets": [
@@ -924,7 +1869,30 @@
           "description": "目标 iOS 模拟器的唯一 UDID 字符串，或填写 'booted' 操作当前已运行项"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "开机iOS模拟器",
+        "启动iPhone模拟器",
+        "唤醒苹果模拟器",
+        "启动iPad模拟器",
+        "開機iOS模擬器",
+        "啟動iPhone模擬器",
+        "喚醒蘋果模擬器",
+        "boot ios simulator",
+        "start iphone simulator",
+        "wake apple simulator",
+        "launch simulator device",
+        "iOSシミュレータ起動",
+        "iPhoneシミュレータ開始",
+        "エミュレータ起動",
+        "iOS 시뮬레이터 부팅",
+        "아이폰 시뮬레이터 실행",
+        "애플 시뮬레이터 기동",
+        "iOS Simulator starten",
+        "iPhone Simulator booten",
+        "démarrer simulateur iOS",
+        "lancer simulateur iPhone"
+      ]
     },
     {
       "tag": "SimctlShutdown",
@@ -947,7 +1915,9 @@
         {
           "name": "device",
           "display_name": "目标模拟器 UDID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "模拟器设置",
           "default_type": "string",
           "default_value": "booted",
           "presets": [
@@ -957,7 +1927,96 @@
           "description": "待关闭的 iOS 模拟器 UDID，填写 'all' 可关闭所有模拟器"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "关机iOS模拟器",
+        "停止iPhone模拟器",
+        "关闭苹果模拟器",
+        "休眠iOS模拟器",
+        "關機iOS模擬器",
+        "停止iPhone模擬器",
+        "關閉蘋果模擬器",
+        "shutdown ios simulator",
+        "stop iphone simulator",
+        "halt apple simulator",
+        "close simulator device",
+        "iOSシミュレータ停止",
+        "iPhoneシミュレータ終了",
+        "エミュレータ停止",
+        "iOS 시뮬레이터 종료",
+        "아이폰 시뮬레이터 끄기",
+        "애플 시뮬레이터 종료",
+        "iOS Simulator beenden",
+        "iPhone Simulator herunterfahren",
+        "éteindre simulateur iOS",
+        "arrêter simulateur iPhone"
+      ]
+    },
+    {
+      "tag": "SimctlPower",
+      "display_name": "iOS 模拟器电源控制 (Simulator Power)",
+      "icon": "⚡",
+      "platforms": "iOS",
+      "description": "在 Mac 电脑上唤醒启动或关闭休眠 iOS 苹果模拟器",
+      "keywords": [
+        "simctl",
+        "boot",
+        "shutdown",
+        "power",
+        "ios",
+        "iphone",
+        "启动模拟器",
+        "关闭模拟器",
+        "苹果"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标模拟器 UDID",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "电源控制",
+          "default_type": "string",
+          "default_value": "booted",
+          "presets": [
+            "booted",
+            "all"
+          ],
+          "description": "目标 iOS 模拟器 UDID 或 'booted' / 'all'"
+        },
+        {
+          "name": "action",
+          "display_name": "电源动作",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "SimctlPowerAction",
+          "required": true,
+          "group": "电源控制",
+          "default_value": "boot",
+          "presets": [
+            "boot",
+            "shutdown"
+          ],
+          "description": "电源操作类型，boot (开机唤醒) 或 shutdown (关机休眠)"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "开关iOS模拟器",
+        "启动或关机iOS模拟器",
+        "休眠iPhone模拟器",
+        "开关iOS模擬器",
+        "啟動或關機iOS模擬器",
+        "simctl power control",
+        "boot or shutdown ios simulator",
+        "power on off simulator",
+        "iOSシミュレータ電源操作",
+        "エミュレータ起動停止",
+        "iOS 시뮬레이터 전원 제어",
+        "시뮬레이터 부팅 및 종료",
+        "iOS Simulator Ein- und Ausschalten",
+        "contrôle alimentation simulateur iOS"
+      ]
     },
     {
       "tag": "SimctlOpenUrl",
@@ -980,7 +2039,9 @@
         {
           "name": "device",
           "display_name": "目标模拟器 UDID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "URL Scheme",
           "default_type": "string",
           "default_value": "booted",
           "presets": [
@@ -991,7 +2052,9 @@
         {
           "name": "url",
           "display_name": "目标 URL / Scheme",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "URL Scheme",
           "default_type": "string",
           "default_value": "https://www.apple.com",
           "presets": [
@@ -1002,7 +2065,31 @@
           "description": "待打开的标准网页地址或应用自定义协议（如 weixin://）"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "模拟器打开网址",
+        "iOS打开Safari链接",
+        "打开DeepLink协议",
+        "唤醒URL Scheme",
+        "模擬器打開網址",
+        "iOS打開Safari鏈接",
+        "打開DeepLink協議",
+        "open url on simulator",
+        "open safari link",
+        "trigger url scheme",
+        "deeplink navigation",
+        "シミュレータURLオープン",
+        "Safariリンクを開く",
+        "URLスキーム起動",
+        "시뮬레이터 URL 열기",
+        "사파리 링크 열기",
+        "딥링크 호출",
+        "URL 스킴 열기",
+        "URL im Simulator öffnen",
+        "Safari-Link öffnen",
+        "ouvrir URL sur simulateur",
+        "lancer lien Safari"
+      ]
     },
     {
       "tag": "SimctlPermission",
@@ -1026,7 +2113,9 @@
         {
           "name": "device",
           "display_name": "目标模拟器 UDID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "隐私权限",
           "default_type": "string",
           "default_value": "booted",
           "presets": [
@@ -1035,22 +2124,40 @@
           "description": "目标 iOS 模拟器标识"
         },
         {
+          "name": "bundle_id",
+          "display_name": "应用 Bundle ID",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "隐私权限",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "com.example.app"
+          ],
+          "description": "目标 App 的 Bundle 标识符"
+        },
+        {
           "name": "action",
           "display_name": "操作类型",
-          "intrinsic_type": "string",
-          "default_type": "string",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "SimctlPermissionAction",
+          "required": true,
+          "group": "隐私权限",
           "default_value": "grant",
           "presets": [
-            "grant (授予)",
-            "revoke (撤回)",
-            "reset (重置)"
+            "grant",
+            "revoke",
+            "reset"
           ],
           "description": "权限操作类型：grant 为允许权限，revoke 为禁用权限"
         },
         {
           "name": "service",
           "display_name": "权限服务名称",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "隐私权限",
           "default_type": "string",
           "default_value": "all",
           "presets": [
@@ -1062,20 +2169,32 @@
             "microphone"
           ],
           "description": "隐私服务项：all=所有权限, camera=相机, photos=相册, location=定位"
-        },
-        {
-          "name": "bundle_id",
-          "display_name": "应用 Bundle ID",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "com.example.app"
-          ],
-          "description": "目标 App 的 Bundle 标识符"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "授权iOS模拟器权限",
+        "重置应用权限",
+        "赋予相册相机定位权限",
+        "修改模拟器隐私权限",
+        "授權iOS模擬器權限",
+        "重置應用權限",
+        "賦予相冊相機定位權限",
+        "set simulator permissions",
+        "grant camera location access",
+        "reset privacy settings",
+        "modify app permission",
+        "シミュレータ権限設定",
+        "プライバシー権限付与",
+        "アクセス許可設定",
+        "시뮬레이터 권한 설정",
+        "프라이버시 권한 부여",
+        "앱 접근권한 수정",
+        "Simulator-Berechtigung erteilen",
+        "Datenschutz zurücksetzen",
+        "accorder permissions simulateur",
+        "gérer confidentialité iOS"
+      ]
     },
     {
       "tag": "SimctlAddMedia",
@@ -1098,7 +2217,9 @@
         {
           "name": "device",
           "display_name": "目标模拟器 UDID",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "相册媒体",
           "default_type": "string",
           "default_value": "booted",
           "presets": [
@@ -1109,7 +2230,9 @@
         {
           "name": "media_path",
           "display_name": "本地媒体文件路径",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "相册媒体",
           "default_type": "string",
           "default_value": "",
           "presets": [
@@ -1119,7 +2242,30 @@
           "description": "准备注入到相册的照片或视频文件本地路径"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "注入图片至iOS相册",
+        "导入照片视频到模拟器",
+        "相册照片写入",
+        "模拟器添加多媒体文件",
+        "注入圖片至iOS相冊",
+        "導入照片視頻到模擬器",
+        "相冊照片寫入",
+        "add media to simulator",
+        "inject photo to camera roll",
+        "import video to simulator photos",
+        "push media file",
+        "シミュレータにメディア追加",
+        "カメラロールに写真保存",
+        "アルバム画像追加",
+        "시뮬레이터 미디어 추가",
+        "사진 앨범 이미지 주입",
+        "카메라롤 동영상 추가",
+        "Medien zum Simulator hinzufügen",
+        "Fotos in Simulator importieren",
+        "ajouter média au simulateur",
+        "injecter photo dans pellicule"
+      ]
     }
   ]
 }

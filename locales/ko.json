@@ -90,6 +90,30 @@
     "SimctlAddMedia": {
       "display_name": "iOS 시뮬레이터 사진/미디어 추가",
       "description": "컴퓨터의 사진이나 동영상 파일을 iOS 시뮬레이터 사진 보관함에 주입합니다"
+    },
+    "MobileTransferFile": {
+      "display_name": "모바일 양방향 파일 전송",
+      "description": "PC와 모바일 기기 저장소 간의 파일/폴더 양방향 전송을 수행합니다"
+    },
+    "MobileDumpUI": {
+      "display_name": "UI 레이아웃 트리 덤프",
+      "description": "현재 앱 화면의 UI 요소 노드 트리 구조 및 Bounds 좌표 XML을 추출합니다"
+    },
+    "MobileTapElement": {
+      "display_name": "UI 요소 찾아서 클릭",
+      "description": "화면 UI 트리를 분석하여 지정된 텍스트/ID와 일치하는 요소의 중심점을 클릭합니다"
+    },
+    "MobileClipboard": {
+      "display_name": "모바일 클립보드 제어",
+      "description": "모바일 기기 및 에뮬레이터의 시스템 클립보드 텍스트를 읽거나 씁니다"
+    },
+    "MobileOrientation": {
+      "display_name": "화면 회전 모드 설정",
+      "description": "화면 표시 방향을 세로 모드, 가로 모드 또는 자동 회전으로 전환합니다"
+    },
+    "SimctlPower": {
+      "display_name": "iOS 시뮬레이터 전원 제어",
+      "description": "macOS 호스트에서 대상 iOS 시뮬레이터의 부팅 및 종료를 제어합니다"
     }
   }
 }

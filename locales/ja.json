@@ -90,6 +90,30 @@
     "SimctlAddMedia": {
       "display_name": "写真・メディア追加 (iOS)",
       "description": "PC内の画像や動画ファイルをiOSシミュレータの写真ライブラリに転送します"
+    },
+    "MobileTransferFile": {
+      "display_name": "モバイルファイル転送",
+      "description": "PCとモバイル端末ストレージ間での双方向ファイル・フォルダ転送を行います"
+    },
+    "MobileDumpUI": {
+      "display_name": "UIレイアウトツリー取得",
+      "description": "現在のアプリ画面のUI要素ツリー構造とBounds座標XMLを解析・出力します"
+    },
+    "MobileTapElement": {
+      "display_name": "UI要素タップ",
+      "description": "画面UIツリーを解析し、指定テキストやIDと一致する要素の境界中心をタップします"
+    },
+    "MobileClipboard": {
+      "display_name": "クリップボード操作",
+      "description": "モバイル端末・エミュレータのシステムクリップボードテキストの取得または書き込みを行います"
+    },
+    "MobileOrientation": {
+      "display_name": "画面向き切り替え",
+      "description": "画面表示の向きを縦画面、横画面、または自動回転に切り替えます"
+    },
+    "SimctlPower": {
+      "display_name": "iOSシミュレータ電源操作",
+      "description": "macOSホスト上で対象iOSシミュレータの起動・終了を制御します"
     }
   }
 }

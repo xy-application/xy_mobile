@@ -90,6 +90,30 @@
     "SimctlAddMedia": {
       "display_name": "相簿注入媒體 (iOS Add Media)",
       "description": "將電腦本機圖片或影片檔案快速新增到 iOS 模擬器的系統相簿中"
+    },
+    "MobileTransferFile": {
+      "display_name": "移動端檔案傳輸 (Transfer File)",
+      "description": "在電腦本機與移動設備儲存目錄之間雙向傳輸檔案或資料夾"
+    },
+    "MobileDumpUI": {
+      "display_name": "匯出 UI 佈局樹 (Dump UI Hierarchy)",
+      "description": "抓取並轉儲目前應用程式界面的元組節點層次與 Bounds 矩形座標結構"
+    },
+    "MobileTapElement": {
+      "display_name": "點擊 UI 元素 (Tap Element)",
+      "description": "自動轉儲目前界面並比對指定文字/ID/屬性的元組節點，智慧計算中心點並點擊"
+    },
+    "MobileClipboard": {
+      "display_name": "剪貼簿操作 (Mobile Clipboard)",
+      "description": "讀取或設定手機與模擬器的系統剪貼簿文字內容"
+    },
+    "MobileOrientation": {
+      "display_name": "螢幕方向切換 (Set Orientation)",
+      "description": "設定或切換移動設備與模擬器的螢幕顯示方向（橫螢幕/直螢幕/自動旋轉）"
+    },
+    "SimctlPower": {
+      "display_name": "iOS 模擬器電源控制 (Simulator Power)",
+      "description": "在 Mac 電腦上喚醒啟動或關閉休眠 iOS 蘋果模擬器"
     }
   }
 }
