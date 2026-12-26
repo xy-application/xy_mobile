@@ -114,6 +114,46 @@
     "SimctlPower": {
       "display_name": "Contrôle d'alimentation du simulateur iOS",
       "description": "Démarre ou éteint le simulateur iOS sur l'hôte macOS"
+    },
+    "MobileFindElement": {
+      "display_name": "Rechercher élément UI et extraire le texte",
+      "description": "Recherche les nœuds UI par texte, regex, ID ou description sans échouer en cas d'absence"
+    },
+    "MobileWaitElement": {
+      "display_name": "Attendre apparition/disparition d'élément UI",
+      "description": "Attend avec délai qu'un élément UI apparaisse ou disparaisse"
+    },
+    "MobileDeviceGuard": {
+      "display_name": "Garde d'appareil 24/7 et auto-réparation",
+      "description": "Surveillance continue : reconnexion ADB, réveil sécurisé, maintien allumé, relance d'application et télémétrie batterie"
+    },
+    "MobileNotifications": {
+      "display_name": "Surveiller les notifications Android",
+      "description": "Lit et filtre les notifications système Android par paquet, mot-clé regex et horodatage"
+    },
+    "MobileVisualTap": {
+      "display_name": "Clic visuel OCR mobile",
+      "description": "Capture en mémoire, OCR local et mise à l'échelle automatique des coordonnées sur Android, iOS WDA et iOS HID"
+    },
+    "MobilePreflightCheck": {
+      "display_name": "Diagnostic d'environnement mobile",
+      "description": "Vérifie la connectivité, la saisie et la capture d'écran pour Android ADB, iOS WDA et iOS HID avec conseils de correction"
+    },
+    "MobilePoolManage": {
+      "display_name": "Gérer le pool d'appareils mobiles",
+      "description": "Gère les pools mixtes Android/iOS : découverte automatique, étiquettes métier, bilan de santé groupé et reprise après quarantaine"
+    },
+    "MobilePoolAcquire": {
+      "display_name": "Allouer un appareil mobile du pool",
+      "description": "Loue de manière atomique un appareil libre et sain selon la plateforme et les étiquettes avec expiration automatique du bail"
+    },
+    "MobilePoolRelease": {
+      "display_name": "Libérer l'appareil mobile du pool",
+      "description": "Restitue un appareil au pool et met à jour le disjoncteur de quarantaine selon le résultat de la tâche"
+    },
+    "MobileEvidenceBundle": {
+      "display_name": "Capturer le dossier de preuves mobile",
+      "description": "Enregistre capture écran, XML UI, OCR optionnel, diagnostic et état du pool dans un dossier d audit horodaté"
     }
   }
 }

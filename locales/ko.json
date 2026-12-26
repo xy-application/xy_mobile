@@ -114,6 +114,46 @@
     "SimctlPower": {
       "display_name": "iOS 시뮬레이터 전원 제어",
       "description": "macOS 호스트에서 대상 iOS 시뮬레이터의 부팅 및 종료를 제어합니다"
+    },
+    "MobileFindElement": {
+      "display_name": "UI 요소 찾기 및 텍스트 추출",
+      "description": "텍스트, 정규식, ID, 설명으로 UI 노드를 검색하고 텍스트와 좌표를 추출합니다"
+    },
+    "MobileWaitElement": {
+      "display_name": "UI 요소 출현/사라짐 대기",
+      "description": "지정된 UI 요소가 나타나거나 사라질 때까지 타임아웃으로 폴링 대기합니다"
+    },
+    "MobileDeviceGuard": {
+      "display_name": "실기기 상시 감시 및 자가치유",
+      "description": "24시간 실기기 감시: ADB 재연결 자가치유, 안전 화면 깨우기, 절전 방지, 포그라운드 앱 자동 복구 및 배터리 모니터링"
+    },
+    "MobileNotifications": {
+      "display_name": "안드로이드 알림창 감시",
+      "description": "패키지명, 키워드 정규식, 타임스탬프 기준으로 안드로이드 알림을 저전력 조회합니다"
+    },
+    "MobileVisualTap": {
+      "display_name": "모바일 OCR 텍스트 인식 탭",
+      "description": "무디스크 캡처, 로컬 OCR, 자동 논리 좌표 스케일링을 통해 Android/iOS WDA/iOS HID 화면의 텍스트를 즉시 클릭합니다"
+    },
+    "MobilePreflightCheck": {
+      "display_name": "실기기 환경 사전 점검",
+      "description": "Android ADB, iOS WDA, iOS HID 장치의 연결 상태, 입력 환경, 화면 캡처 및 배터리를 진단합니다"
+    },
+    "MobilePoolManage": {
+      "display_name": "모바일 기기 풀 관리",
+      "description": "Android/iOS 멀티 기기 풀 동기화, 태그 그룹화, 일괄 상태 점검 및 서킷 브레이커 격리 복구를 관리합니다"
+    },
+    "MobilePoolAcquire": {
+      "display_name": "기기 풀에서 유휴 스마트폰 할당",
+      "description": "플랫폼과 태그에 맞는 유휴 정상 실기기를 원자적으로 임대하고 하위 액션에서 바로 쓸 수 있는 기기 주소를 반환합니다"
+    },
+    "MobilePoolRelease": {
+      "display_name": "기기 풀로 스마트폰 반환",
+      "description": "임대한 모바일 기기를 풀로 반환하고 작업 성공/실패 결과에 따라 연속 실패 격리 상태를 갱신합니다"
+    },
+    "MobileEvidenceBundle": {
+      "display_name": "모바일 장애 증거 패키지 저장",
+      "description": "스크린샷, UI XML, 선택적 OCR 텍스트, 환경 점검 및 풀 스냅샷을 한 번에 저장하여 24/7 장애 분석을 지원합니다"
     }
   }
 }

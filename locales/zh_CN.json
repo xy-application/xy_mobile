@@ -114,6 +114,46 @@
     "SimctlPower": {
       "display_name": "iOS 模拟器电源控制 (Simulator Power)",
       "description": "在 Mac 电脑上唤醒启动或关闭休眠 iOS 苹果模拟器"
+    },
+    "MobileFindElement": {
+      "display_name": "查找 UI 元素与提取文本 (Find UI Element)",
+      "description": "按包含文本/精确文本/ID/描述/正则查找界面控件并提取文本与中心坐标，未找到不中断流程"
+    },
+    "MobileWaitElement": {
+      "display_name": "等待 UI 元素出现或消失 (Wait UI Element)",
+      "description": "带超时轮询等待手机界面中指定文本/控件出现或消失，适配页面加载与订单弹窗同步"
+    },
+    "MobileDeviceGuard": {
+      "display_name": "真机长驻守护与自愈 (Mobile Device Guard)",
+      "description": "7x24h 真机巡检守护：ADB 断线自愈重连、安全亮屏保活、解锁、前台 App 防闪退拉起与电池温度监控"
+    },
+    "MobileNotifications": {
+      "display_name": "监听系统通知栏消息 (Mobile Notifications)",
+      "description": "低功耗读取并过滤安卓通知栏消息（支持按闲鱼等包名、订单关键字正则与时间戳水位增量拉取）"
+    },
+    "MobileVisualTap": {
+      "display_name": "视觉识别并点击文字 (Mobile Visual OCR Tap)",
+      "description": "一步完成零落盘截屏、本地 OCR 找字、像素到真机逻辑坐标自动换算并点击（通用适配 Android / iOS WDA / iOS 免签名 HID）"
+    },
+    "MobilePreflightCheck": {
+      "display_name": "真机环境一键体检 (Mobile Preflight Check)",
+      "description": "非破坏性检查 Android ADB / iOS WDA / iOS 免签名 HID 设备的连通性、输入环境、画面捕获与电量状态并给出修复指引"
+    },
+    "MobilePoolManage": {
+      "display_name": "管理移动设备池 (Mobile Pool Manage)",
+      "description": "管理跨端 Android/iOS 多机矩阵设备池：自动扫描同步、业务标签分组、批量健康巡检与熔断隔离恢复"
+    },
+    "MobilePoolAcquire": {
+      "display_name": "申请设备池空闲手机 (Mobile Pool Acquire)",
+      "description": "按平台与标签从设备池原子租用空闲健康真机（支持租约自动回收与并发防冲突），直接返回下游可用设备地址"
+    },
+    "MobilePoolRelease": {
+      "display_name": "归还设备池手机 (Mobile Pool Release)",
+      "description": "归还已租用的移动真机回设备池，并按任务成败驱动连续失败熔断隔离与冷却自动恢复"
+    },
+    "MobileEvidenceBundle": {
+      "display_name": "真机现场取证打包 (Mobile Evidence Bundle)",
+      "description": "一键保存截图、UI 控件树、可选 OCR 文本、环境体检与设备池快照，用于 7x24h 异常排查与审计留证"
     }
   }
 }

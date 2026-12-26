@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_mobile",
   "name": "手机与安卓模拟器 (Mobile & Emulator)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Mobile",
   "group_icon": "📱",
   "description": "提供连接雷电/MuMu等模拟器与真机、屏幕点击、滑动翻页、文字输入、极速截屏与 App 安装管理等功能",
@@ -39,6 +39,35 @@
             "false"
           ],
           "description": "是否自动对 MuMu (16384/7555)、雷电 (5555/5557)、夜神 (62001)、逍遥 (21503) 等已知模拟器端口发起健康探测与连接"
+        },
+        {
+          "name": "connect_address",
+          "display_name": "指定连接地址 (可选 IP:Port / WDA URL)",
+          "intrinsic_type": "String",
+          "group": "设备发现",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "127.0.0.1:16384",
+            "127.0.0.1:5555",
+            "wda://127.0.0.1:8100",
+            "hid://192.168.1.120:9000",
+            "hid://COM3"
+          ],
+          "description": "在列出设备前预先连接的可选 Android ADB 地址、iOS WDA 地址或 iOS 免签名 HID 硬件地址（如 hid://COM3 或 hid://192.168.1.120:9000）"
+        },
+        {
+          "name": "repair_mode",
+          "display_name": "诊断并重启 ADB 服务",
+          "intrinsic_type": "boolean",
+          "group": "设备发现",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "是否在枚举设备前重启本地 ADB 服务执行自愈恢复"
         },
         {
           "name": "output_alias",
@@ -112,10 +141,12 @@
             "auto",
             "127.0.0.1:16384 (MuMu)",
             "127.0.0.1:5555 (雷电)",
+            "wda://127.0.0.1:8100 (iPhone WDA)",
+            "hid://COM3?screen=window:AirPlay (iPhone HID)",
             "emulator-5554 (AVD)",
             "booted (iOS)"
           ],
-          "description": "目标设备唯一标识或模拟器 ADB 端口。填写 'auto' 将自动选择首个在线活跃设备；iOS 可填写 'booted' 匹配当前运行中的模拟器"
+          "description": "目标设备标识：Android 填序列号/端口/别名或 'auto'；iOS WDA 填 'wda://127.0.0.1:8100'；iOS 免签名硬件 HID 填 'hid://COM3?screen=window:AirPlay' 或 'hid://192.168.1.120:9000?screen=window:QuickTime'"
         },
         {
           "name": "xy",
@@ -145,6 +176,49 @@
             "2"
           ],
           "description": "连续点击次数，默认为 1（单击），设置为 2 时执行双击"
+        },
+        {
+          "name": "press_duration_ms",
+          "display_name": "长按时长 (ms，0 为常规点击)",
+          "intrinsic_type": "number",
+          "group": "点击类型",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "500",
+            "1000",
+            "2000"
+          ],
+          "description": "按住不放的持续时间（毫秒），0 表示常规点击，大于 0 执行原位长按"
+        },
+        {
+          "name": "jitter_px",
+          "display_name": "防风控随机抖动半径 (像素)",
+          "intrinsic_type": "number",
+          "group": "点击类型",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "4",
+            "8",
+            "12"
+          ],
+          "description": "在目标坐标周围施加 ±N 像素的随机拟人化偏移，0 表示关闭"
+        },
+        {
+          "name": "coord_space",
+          "display_name": "坐标系模式",
+          "intrinsic_type": "String",
+          "group": "点击类型",
+          "default_type": "string",
+          "default_value": "logical",
+          "presets": [
+            "logical",
+            "image"
+          ],
+          "description": "logical 为设备逻辑坐标系；image 自动根据最近一次截图 (last_image) 像素尺寸将 OCR/找图坐标等比换算为真机逻辑坐标（适配 iOS @3x 与投屏缩放）"
         }
       ],
       "output_type": "string",
@@ -183,6 +257,20 @@
         "clic tactile",
         "pression longue",
         "taper émulateur"
+      ],
+      "header_toolbar": [
+        {
+          "id": "mobile_inspector",
+          "label": "真机画面拾取",
+          "icon": "📱",
+          "tooltip": "打开真机实时画面与控件/OCR 拾取器，点击手机画面一键填入坐标、控件选择器或 OCR 目标文字",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "mobile_inspector",
+            "mode": 0,
+            "run_backend_before_open": false
+          }
+        }
       ]
     },
     {
@@ -262,6 +350,20 @@
             "1000"
           ],
           "description": "从起点移动到终点所经历的手势持续时间（毫秒），耗时越长越接近慢速拖拽"
+        },
+        {
+          "name": "jitter_px",
+          "display_name": "防风控随机抖动半径 (像素)",
+          "intrinsic_type": "number",
+          "group": "滑动手势",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "6",
+            "12"
+          ],
+          "description": "在起终点坐标及滑动耗时上施加随机拟人化扰动，降低风控风险，0 表示关闭"
         }
       ],
       "output_type": "string",
@@ -290,6 +392,20 @@
         "Mobile Scrollen",
         "glisser écran",
         "balayer écran"
+      ],
+      "header_toolbar": [
+        {
+          "id": "mobile_inspector",
+          "label": "真机画面拾取",
+          "icon": "📱",
+          "tooltip": "打开真机实时画面与控件/OCR 拾取器，点击手机画面一键填入坐标、控件选择器或 OCR 目标文字",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "mobile_inspector",
+            "mode": 1,
+            "run_backend_before_open": false
+          }
+        }
       ]
     },
     {
@@ -348,7 +464,22 @@
             "true",
             "false"
           ],
-          "description": "若为 true，则在输入新文本前自动模拟退格删除已有内容"
+          "description": "若为 true，则在输入新文本前自动清空已有内容"
+        },
+        {
+          "name": "input_method",
+          "display_name": "输入模式",
+          "intrinsic_type": "String",
+          "group": "文本输入",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto",
+            "adb_keyboard",
+            "clipboard",
+            "ascii"
+          ],
+          "description": "真机文本注入策略：auto (纯 ASCII 直输，中文/多行优先 ADBKeyboard 并拒绝静默粘贴旧剪贴板)、adb_keyboard、clipboard 或 ascii"
         }
       ],
       "output_type": "string",
@@ -434,10 +565,10 @@
           "presets": [
             "screen_image"
           ],
-          "description": "接收 Base64 编码图片数据的上下文变量名"
+          "description": "接收 Base64 编码图片数据的上下文变量名（同时自动注入原生 Image 对象至 last_image / last_vision_image 供 OCR 零落盘消费）"
         }
       ],
-      "output_type": "string",
+      "output_type": "Image",
       "aliases": [
         "手机截屏",
         "模拟器截图",
@@ -965,7 +1096,7 @@
       "tag": "MobileDumpUI",
       "display_name": "导出 UI 布局树 (Dump UI Hierarchy)",
       "icon": "🌴",
-      "platforms": "Android",
+      "platforms": "Android / iOS",
       "description": "抓取并转储当前应用程序界面的控件节点层次与 Bounds 矩形坐标结构",
       "keywords": [
         "dump",
@@ -1029,7 +1160,7 @@
       "tag": "MobileTapElement",
       "display_name": "点击 UI 元素 (Tap Element)",
       "icon": "🎯",
-      "platforms": "Android",
+      "platforms": "Android / iOS",
       "description": "自动转储当前界面并匹配指定文本/ID/属性的控件节点，智能计算中心点并点击",
       "keywords": [
         "tap",
@@ -1062,13 +1193,16 @@
           "required": true,
           "group": "查找与点击",
           "default_type": "string",
-          "default_value": "text",
+          "default_value": "contains_text",
           "presets": [
+            "contains_text",
             "text",
             "resource_id",
-            "content_desc"
+            "content_desc",
+            "regex",
+            "class_name"
           ],
-          "description": "匹配模式，text (文本包含), resource_id (控件ID) 或 content_desc (描述)"
+          "description": "匹配模式：contains_text (同时匹配 text/content-desc 子串，适配 Flutter)、text (精确文本)、resource_id、content_desc、regex 或 class_name"
         },
         {
           "name": "selector_value",
@@ -1079,7 +1213,7 @@
           "default_type": "string",
           "default_value": "",
           "presets": [],
-          "description": "待匹配的目标文本、控件 ID 或无障碍描述字符串"
+          "description": "待匹配的目标文本、正则、控件 ID 或无障碍描述字符串"
         },
         {
           "name": "index",
@@ -1093,6 +1227,35 @@
             "1"
           ],
           "description": "当匹配到多个相同节点时的选择索引 (默认为 0 匹配首个)"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "等待超时 (ms，0 不重试)",
+          "intrinsic_type": "number",
+          "group": "查找与点击",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "3000",
+            "5000",
+            "10000"
+          ],
+          "description": "未立即找到控件时的最大等待重试时间（毫秒），0 表示仅尝试一次"
+        },
+        {
+          "name": "jitter_px",
+          "display_name": "防风控随机抖动半径 (像素)",
+          "intrinsic_type": "number",
+          "group": "查找与点击",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "4",
+            "8"
+          ],
+          "description": "在匹配控件中心点周围施加 ±N 像素的随机拟人化偏移"
         }
       ],
       "output_type": "string",
@@ -1117,13 +1280,1524 @@
         "Schaltfläche nach Text tippen",
         "cliquer élément UI",
         "trouver et appuyer bouton"
+      ],
+      "header_toolbar": [
+        {
+          "id": "mobile_inspector",
+          "label": "真机画面拾取",
+          "icon": "📱",
+          "tooltip": "打开真机实时画面与控件/OCR 拾取器，点击手机画面一键填入坐标、控件选择器或 OCR 目标文字",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "mobile_inspector",
+            "mode": 3,
+            "run_backend_before_open": false
+          }
+        }
+      ]
+    },
+    {
+      "tag": "MobileFindElement",
+      "display_name": "查找 UI 元素与提取文本 (Find UI Element)",
+      "icon": "🔍",
+      "platforms": "Android / iOS",
+      "description": "按包含文本/精确文本/ID/描述/正则查找界面控件并提取文本与中心坐标，未找到不中断流程",
+      "keywords": [
+        "find",
+        "element",
+        "exists",
+        "extract",
+        "ui",
+        "查找元素",
+        "判断控件存在",
+        "提取文本",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "查找条件",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "selector_type",
+          "display_name": "匹配类型",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "查找条件",
+          "default_type": "string",
+          "default_value": "contains_text",
+          "presets": [
+            "contains_text",
+            "text",
+            "resource_id",
+            "content_desc",
+            "regex",
+            "class_name"
+          ],
+          "description": "匹配方式：contains_text、text、resource_id、content_desc、regex 或 class_name"
+        },
+        {
+          "name": "selector_value",
+          "display_name": "匹配文本 / 正则 / ID",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "查找条件",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "目标文本、正则模式、content-desc 或 resource-id"
+        },
+        {
+          "name": "index",
+          "display_name": "匹配节点序号",
+          "intrinsic_type": "number",
+          "group": "高级过滤",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1"
+          ],
+          "description": "当命中多个节点时选择提取第几个节点（默认 0）"
+        },
+        {
+          "name": "clickable_only",
+          "display_name": "仅匹配可点击节点",
+          "intrinsic_type": "boolean",
+          "group": "高级过滤",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "为 true 时只返回 clickable=true 的可交互控件"
+        },
+        {
+          "name": "package_filter",
+          "display_name": "限定应用包名 (可选)",
+          "intrinsic_type": "String",
+          "group": "高级过滤",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "com.taobao.idlefish",
+            "com.tencent.mm"
+          ],
+          "description": "仅匹配指定包名所属的 UI 节点，过滤系统弹窗干扰"
+        },
+        {
+          "name": "ui_xml",
+          "display_name": "复用已有 UI XML (可选)",
+          "intrinsic_type": "String",
+          "group": "高级过滤",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "${ui_hierarchy}"
+          ],
+          "description": "传入前序 MobileDumpUI 输出的 XML 字符串以避免重复抓取"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "mobile_element",
+          "presets": [
+            "mobile_element"
+          ],
+          "description": "存储匹配结果 JSON 的变量名（同时写入 found、element_text、element_desc、element_xy）"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "查找手机UI元素",
+        "判断控件是否存在",
+        "提取手机控件文本",
+        "查找包含文本的节点",
+        "正则查找控件",
+        "查找手機UI元素",
+        "find mobile ui element",
+        "check element exists",
+        "extract element text and bounds",
+        "UI要素検索",
+        "UI 요소 찾기",
+        "UI-Element suchen",
+        "rechercher élément UI"
+      ],
+      "header_toolbar": [
+        {
+          "id": "mobile_inspector",
+          "label": "真机画面拾取",
+          "icon": "📱",
+          "tooltip": "打开真机实时画面与控件/OCR 拾取器，点击手机画面一键填入坐标、控件选择器或 OCR 目标文字",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "mobile_inspector",
+            "mode": 3,
+            "run_backend_before_open": false
+          }
+        }
+      ]
+    },
+    {
+      "tag": "MobileWaitElement",
+      "display_name": "等待 UI 元素出现或消失 (Wait UI Element)",
+      "icon": "⏳",
+      "platforms": "Android / iOS",
+      "description": "带超时轮询等待手机界面中指定文本/控件出现或消失，适配页面加载与订单弹窗同步",
+      "keywords": [
+        "wait",
+        "element",
+        "appear",
+        "disappear",
+        "sync",
+        "等待元素",
+        "等待控件出现",
+        "等待消失",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "等待条件",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "selector_type",
+          "display_name": "匹配类型",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "等待条件",
+          "default_type": "string",
+          "default_value": "contains_text",
+          "presets": [
+            "contains_text",
+            "text",
+            "resource_id",
+            "content_desc",
+            "regex",
+            "class_name"
+          ],
+          "description": "匹配方式：contains_text、text、resource_id、content_desc、regex 或 class_name"
+        },
+        {
+          "name": "selector_value",
+          "display_name": "匹配文本 / 正则 / ID",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "等待条件",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "等待目标控件的文本、正则或控件 ID"
+        },
+        {
+          "name": "mode",
+          "display_name": "等待模式",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "MobileWaitMode",
+          "required": true,
+          "group": "等待条件",
+          "default_value": "appear",
+          "presets": [
+            "appear",
+            "disappear"
+          ],
+          "description": "appear 等待控件出现，disappear 等待控件消失"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "超时时间 (ms)",
+          "intrinsic_type": "number",
+          "group": "轮询控制",
+          "default_type": "number",
+          "default_value": "10000",
+          "presets": [
+            "5000",
+            "10000",
+            "30000"
+          ],
+          "description": "最长等待超时时间（毫秒）"
+        },
+        {
+          "name": "poll_interval_ms",
+          "display_name": "轮询间隔 (ms)",
+          "intrinsic_type": "number",
+          "group": "轮询控制",
+          "default_type": "number",
+          "default_value": "500",
+          "presets": [
+            "300",
+            "500",
+            "1000"
+          ],
+          "description": "两次界面检测之间的休眠间隔（毫秒）"
+        },
+        {
+          "name": "fail_on_timeout",
+          "display_name": "超时视为报错失败",
+          "intrinsic_type": "boolean",
+          "group": "轮询控制",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "若为 false，超时后仅将 found 置为 0 以便后续 If 分支处理"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "wait_element_result",
+          "presets": [
+            "wait_element_result"
+          ],
+          "description": "存储等待结果 JSON 的上下文变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "等待UI元素",
+        "等待手机按钮出现",
+        "等待加载弹窗消失",
+        "等待页面控件就绪",
+        "等待UI元素出現",
+        "wait for mobile element",
+        "wait element appear",
+        "wait element disappear",
+        "UI要素待機",
+        "UI 요소 대기",
+        "Auf UI-Element warten",
+        "attendre élément UI"
+      ],
+      "header_toolbar": [
+        {
+          "id": "mobile_inspector",
+          "label": "真机画面拾取",
+          "icon": "📱",
+          "tooltip": "打开真机实时画面与控件/OCR 拾取器，点击手机画面一键填入坐标、控件选择器或 OCR 目标文字",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "mobile_inspector",
+            "mode": 3,
+            "run_backend_before_open": false
+          }
+        }
+      ]
+    },
+    {
+      "tag": "MobileVisualTap",
+      "display_name": "视觉识别并点击文字 (Mobile Visual OCR Tap)",
+      "icon": "👁️",
+      "platforms": "Android / iOS",
+      "description": "一步完成零落盘截屏、本地 OCR 找字、像素到真机逻辑坐标自动换算并点击（通用适配 Android / iOS WDA / iOS 免签名 HID 与 Flutter/游戏画面）",
+      "keywords": [
+        "visual",
+        "ocr",
+        "tap",
+        "click",
+        "flutter",
+        "ios",
+        "hid",
+        "视觉点击",
+        "找字点击",
+        "文字点击",
+        "自动缩放",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "视觉定位",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto",
+            "wda://127.0.0.1:8100",
+            "hid://COM3?screen=window:AirPlay"
+          ],
+          "description": "目标设备：Android 序列号/'auto'、iOS WDA ('wda://...') 或免签名 iOS HID ('hid://...?screen=window:...')"
+        },
+        {
+          "name": "target_text",
+          "display_name": "目标查找文字 / 正则",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "视觉定位",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "通过本地 OCR 在手机画面中查找的目标文字或正则表达式"
+        },
+        {
+          "name": "match_mode",
+          "display_name": "匹配模式",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "MobileVisualMatchMode",
+          "required": true,
+          "group": "视觉定位",
+          "default_value": "contains",
+          "presets": [
+            "contains",
+            "exact",
+            "regex"
+          ],
+          "description": "contains（包含）、exact（精确匹配）或 regex（正则）"
+        },
+        {
+          "name": "score_threshold",
+          "display_name": "最低 OCR 置信度",
+          "intrinsic_type": "Real",
+          "group": "视觉定位",
+          "default_type": "real",
+          "default_value": "0.5",
+          "presets": [
+            "0.4",
+            "0.5",
+            "0.7"
+          ],
+          "description": "过滤低置信度识别结果的阈值（0.0 ~ 1.0）"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "等待超时 (ms)",
+          "intrinsic_type": "number",
+          "group": "等待与点击",
+          "default_type": "number",
+          "default_value": "5000",
+          "presets": [
+            "0",
+            "3000",
+            "5000",
+            "10000"
+          ],
+          "description": "未立即出现时的最大等待重试时间（毫秒），0 表示仅识别一次"
+        },
+        {
+          "name": "poll_interval_ms",
+          "display_name": "轮询间隔 (ms)",
+          "intrinsic_type": "number",
+          "group": "等待与点击",
+          "default_type": "number",
+          "default_value": "600",
+          "presets": [
+            "400",
+            "600",
+            "1000"
+          ],
+          "description": "两次视觉轮询之间的休眠间隔（毫秒）"
+        },
+        {
+          "name": "tap_on_found",
+          "display_name": "识别成功后自动点击",
+          "intrinsic_type": "boolean",
+          "group": "等待与点击",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "为 true 时自动换算真机逻辑坐标并点击；为 false 时仅做视觉检测与坐标提取"
+        },
+        {
+          "name": "jitter_px",
+          "display_name": "防风控随机抖动半径 (像素)",
+          "intrinsic_type": "number",
+          "group": "等待与点击",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "4",
+            "8"
+          ],
+          "description": "点击时在目标中心周围施加 ±N 像素的随机拟人化偏移"
+        },
+        {
+          "name": "fail_on_not_found",
+          "display_name": "未找到时视为报错失败",
+          "intrinsic_type": "boolean",
+          "group": "输出结果",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "为 false 时未找到仅将 found 置为 0，便于后续 If 分支处理"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "visual_tap_result",
+          "presets": [
+            "visual_tap_result"
+          ],
+          "description": "存储视觉识别与换算结果 JSON 的上下文变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "手机视觉找字点击",
+        "OCR识别点击手机文字",
+        "iOS免签名找字点击",
+        "Flutter页面找字点击",
+        "手機視覺找字點擊",
+        "mobile visual ocr tap",
+        "find text on phone screen and tap",
+        "ios hid visual click",
+        "画面OCRタップ",
+        "모바일 OCR 텍스트 클릭",
+        "Visueller OCR-Klick mobil",
+        "clic visuel OCR mobile"
+      ],
+      "header_toolbar": [
+        {
+          "id": "mobile_inspector",
+          "label": "真机画面拾取",
+          "icon": "📱",
+          "tooltip": "打开真机实时画面与控件/OCR 拾取器，点击手机画面一键填入坐标、控件选择器或 OCR 目标文字",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "mobile_inspector",
+            "mode": 2,
+            "run_backend_before_open": false
+          }
+        }
+      ]
+    },
+    {
+      "tag": "MobilePreflightCheck",
+      "display_name": "真机环境一键体检 (Mobile Preflight Check)",
+      "icon": "🩺",
+      "platforms": "Android / iOS",
+      "description": "非破坏性检查 Android ADB / iOS WDA / iOS 免签名 HID 设备的连通性、中文输入环境、画面捕获与电量状态，输出可修复诊断报告",
+      "keywords": [
+        "preflight",
+        "diagnose",
+        "doctor",
+        "health",
+        "check",
+        "ios",
+        "hid",
+        "wda",
+        "环境体检",
+        "真机诊断",
+        "连通检测",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备 / 连接地址",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "体检目标",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto",
+            "wda://127.0.0.1:8100",
+            "hid://COM3?screen=window:AirPlay",
+            "hid://192.168.1.120:9000?screen=window:QuickTime"
+          ],
+          "description": "待体检的设备地址（支持 Android ADB、iOS WDA 与 iOS HID URI）"
+        },
+        {
+          "name": "check_package",
+          "display_name": "校验目标应用包名 / Bundle ID (可选)",
+          "intrinsic_type": "String",
+          "group": "体检选项",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "com.taobao.idlefish",
+            "com.taobao.fleamarket"
+          ],
+          "description": "可选校验指定应用是否已安装或处于前台运行"
+        },
+        {
+          "name": "fail_on_error",
+          "display_name": "存在严重错误时中断流程",
+          "intrinsic_type": "boolean",
+          "group": "体检选项",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "若为 true，存在 error 级体检项时将直接报错终止；为 false 时仅置 preflight_ready=0"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "preflight_report",
+          "presets": [
+            "preflight_report"
+          ],
+          "description": "存储详细体检项与修复指引 JSON 报告的上下文变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "真机环境一键体检",
+        "检测手机自动化环境",
+        "诊断ADB和WDA连接",
+        "检查HID硬件和投屏",
+        "真機環境一鍵體檢",
+        "mobile preflight check",
+        "diagnose mobile environment",
+        "check adb wda hid readiness",
+        "実機環境診断",
+        "모바일 환경 사전 점검",
+        "Mobilgerät-Umgebungsprüfung",
+        "diagnostic appareil mobile"
+      ],
+      "header_toolbar": [
+        {
+          "id": "scan_devices",
+          "label": "扫描真机与串口",
+          "icon": "📱",
+          "tooltip": "探测已连接的 Android ADB 设备、本地 iOS WDA 端口与 USB HID 串口，并自动填入首选设备"
+        },
+        {
+          "id": "run_preflight",
+          "label": "一键真机体检",
+          "icon": "🩺",
+          "tooltip": "对当前目标设备执行非破坏性环境体检（连通性、ADBKeyboard/WDA/HID 链路、画面捕获、电量与前台状态）"
+        }
+      ]
+    },
+    {
+      "tag": "MobilePoolManage",
+      "display_name": "管理移动设备池 (Mobile Pool Manage)",
+      "icon": "🗂️",
+      "platforms": "Android / iOS",
+      "description": "管理跨端 Android/iOS 多机矩阵设备池：同步在线设备、注册标签分组、批量健康巡检与熔断隔离恢复",
+      "keywords": [
+        "pool",
+        "matrix",
+        "farm",
+        "fleet",
+        "batch",
+        "quarantine",
+        "health",
+        "设备池",
+        "多机矩阵",
+        "群控",
+        "健康巡检",
+        "熔断恢复"
+      ],
+      "fields": [
+        {
+          "name": "pool",
+          "display_name": "设备池名称",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备池配置",
+          "default_type": "string",
+          "default_value": "default",
+          "presets": [
+            "default",
+            "android_farm",
+            "ios_farm"
+          ],
+          "description": "逻辑设备池名称，不同业务线可隔离多个设备池"
+        },
+        {
+          "name": "operation",
+          "display_name": "管理操作",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "设备池配置",
+          "default_type": "string",
+          "default_value": "status",
+          "presets": [
+            "status",
+            "sync",
+            "register",
+            "remove",
+            "health_sweep",
+            "reset_quarantine",
+            "save_config",
+            "load_config",
+            "clear"
+          ],
+          "description": "status | sync | register | remove | health_sweep | reset_quarantine | save_config(保存配置) | load_config(加载配置) | clear"
+        },
+        {
+          "name": "devices_json",
+          "display_name": "设备清单 (JSON 或逐行填写)",
+          "intrinsic_type": "String",
+          "group": "设备列表",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "[{\"device\":\"127.0.0.1:5555\",\"tags\":[\"android\",\"shop_a\"]},{\"device\":\"wda://127.0.0.1:8100\",\"tags\":[\"ios\",\"vip\"]}]"
+          ],
+          "description": "JSON 数组（字符串或 {device, tags, label} 对象），或每行填写 '设备地址 | 标签1,标签2'"
+        },
+        {
+          "name": "tags",
+          "display_name": "默认标签 (逗号分隔)",
+          "intrinsic_type": "String",
+          "group": "设备列表",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "shop_a",
+            "vip,physical"
+          ],
+          "description": "注册或同步设备时自动附加的默认业务标签"
+        },
+        {
+          "name": "max_failures",
+          "display_name": "连续失败熔断阈值",
+          "intrinsic_type": "Integer",
+          "group": "熔断策略",
+          "default_type": "number",
+          "default_value": "3",
+          "presets": [
+            "3",
+            "2",
+            "5"
+          ],
+          "description": "单台设备连续任务失败达到该次数时自动进入异常隔离队列"
+        },
+        {
+          "name": "cooldown_secs",
+          "display_name": "异常隔离冷却时间 (秒)",
+          "intrinsic_type": "Integer",
+          "group": "熔断策略",
+          "default_type": "number",
+          "default_value": "60",
+          "presets": [
+            "60",
+            "30",
+            "300"
+          ],
+          "description": "触发熔断隔离后的自动恢复冷却时长（秒）"
+        },
+        {
+          "name": "config_path",
+          "display_name": "持久化配置文件路径 (可选)",
+          "intrinsic_type": "String",
+          "group": "持久化与 Fleet",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            ""
+          ],
+          "description": "留空默认保存/读取 ~/.xy-app/mobile_pools/<设备池名>.json，供重启自动恢复与 Fleet 工作节点上报真机机群能力"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "pool_status",
+          "presets": [
+            "pool_status"
+          ],
+          "description": "存储设备池快照 JSON 的上下文变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "管理移动设备池",
+        "同步多机矩阵设备池",
+        "查看手机设备池状态",
+        "批量巡检设备池健康",
+        "管理行動裝置池",
+        "manage mobile device pool",
+        "sync mobile device pool",
+        "sweep mobile pool health",
+        "モバイルデバイスプール管理",
+        "모바일 기기 풀 관리",
+        "Mobilgeräte-Pool verwalten",
+        "gérer le pool d'appareils mobiles"
+      ],
+      "header_toolbar": [
+        {
+          "id": "sync_pool_devices",
+          "label": "扫描并同步设备池",
+          "icon": "🔄",
+          "tooltip": "自动探测当前在线 Android ADB、iOS WDA 与 USB HID 串口设备并同步填入设备池列表"
+        },
+        {
+          "id": "sweep_pool_health",
+          "label": "批量健康巡检",
+          "icon": "🩺",
+          "tooltip": "对当前设备池中全部空闲设备执行非破坏性健康体检，自动隔离异常设备"
+        },
+        {
+          "id": "save_pool_config",
+          "label": "保存池配置",
+          "icon": "💾",
+          "tooltip": "将当前设备池清单、业务标签与熔断策略持久化到本地配置文件（供重启自动恢复与 Fleet 上报）"
+        },
+        {
+          "id": "load_pool_config",
+          "label": "加载池配置",
+          "icon": "📂",
+          "tooltip": "从本地持久化配置文件热加载设备清单、业务标签与熔断策略到当前动作面板"
+        }
+      ]
+    },
+    {
+      "tag": "MobilePoolAcquire",
+      "display_name": "申请设备池空闲手机 (Mobile Pool Acquire)",
+      "icon": "🔑",
+      "platforms": "Android / iOS",
+      "description": "按平台与标签从移动设备池原子租用一台空闲健康真机（支持租约自动过期与并发防冲突），直接返回可供下游使用的设备地址",
+      "keywords": [
+        "pool",
+        "acquire",
+        "lease",
+        "lock",
+        "matrix",
+        "farm",
+        "allocate",
+        "申请空闲手机",
+        "租用真机",
+        "设备池分配",
+        "多机调度"
+      ],
+      "fields": [
+        {
+          "name": "pool",
+          "display_name": "设备池名称",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "申请条件",
+          "default_type": "string",
+          "default_value": "default",
+          "presets": [
+            "default",
+            "android_farm",
+            "ios_farm"
+          ],
+          "description": "目标设备池名称"
+        },
+        {
+          "name": "platform",
+          "display_name": "目标平台筛选",
+          "intrinsic_type": "String",
+          "group": "申请条件",
+          "default_type": "string",
+          "default_value": "any",
+          "presets": [
+            "any",
+            "android",
+            "ios",
+            "ios_wda",
+            "ios_hid",
+            "ios_simulator"
+          ],
+          "description": "按底层驱动平台筛选：any | android | ios | ios_wda | ios_hid | ios_simulator"
+        },
+        {
+          "name": "required_tags",
+          "display_name": "必需标签 (逗号分隔)",
+          "intrinsic_type": "String",
+          "group": "申请条件",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "physical",
+            "shop_a"
+          ],
+          "description": "设备必须同时具备的业务标签列表（留空不限制）"
+        },
+        {
+          "name": "owner",
+          "display_name": "任务/节点标识 (可选)",
+          "intrinsic_type": "String",
+          "group": "租约控制",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "worker_1"
+          ],
+          "description": "记录在租约上的任务或工作节点名称，便于审计追踪"
+        },
+        {
+          "name": "lease_ttl_ms",
+          "display_name": "租约超时自动回收 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "租约控制",
+          "default_type": "number",
+          "default_value": "300000",
+          "presets": [
+            "300000",
+            "60000",
+            "900000",
+            "1800000"
+          ],
+          "description": "防止异常中断导致死锁的租约有效期（毫秒），到期后自动回收为空闲"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "等待空闲设备超时 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "租约控制",
+          "default_type": "number",
+          "default_value": "15000",
+          "presets": [
+            "15000",
+            "0",
+            "5000",
+            "60000"
+          ],
+          "description": "无空闲匹配设备时的最长排队等待时间（毫秒），0 表示立即返回"
+        },
+        {
+          "name": "auto_sync_if_empty",
+          "display_name": "空池时自动扫描真机",
+          "intrinsic_type": "boolean",
+          "group": "可靠性",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "设备池为空时自动扫描在线 Android/iOS 真机并入池"
+        },
+        {
+          "name": "verify_health",
+          "display_name": "分配前执行实时健康检查",
+          "intrinsic_type": "boolean",
+          "group": "可靠性",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "开启后在分配前先探活，异常真机将自动隔离并切换下一台健康设备"
+        },
+        {
+          "name": "fail_on_unavailable",
+          "display_name": "无可用设备时中断流程",
+          "intrinsic_type": "boolean",
+          "group": "可靠性",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "超时仍无空闲设备时报错终止（false 则返回空字符串并置 pool_acquired=0）"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "租约详情输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "leased_device",
+          "presets": [
+            "leased_device"
+          ],
+          "description": "保存完整租约 JSON 的变量名；动作主返回值直接为设备地址，可直接传给下游动作"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "从设备池申请空闲手机",
+        "申请空闲手机",
+        "租用设备池真机",
+        "按标签分配空闲手机",
+        "從裝置池申請空閒手機",
+        "acquire mobile device from pool",
+        "lease idle mobile device",
+        "allocate device from mobile pool",
+        "プールから空きスマホを確保",
+        "기기 풀에서 유휴 스마트폰 할당",
+        "Freies Mobilgerät aus Pool anfordern",
+        "allouer un appareil mobile du pool"
+      ]
+    },
+    {
+      "tag": "MobilePoolRelease",
+      "display_name": "归还设备池手机 (Mobile Pool Release)",
+      "icon": "🔓",
+      "platforms": "Android / iOS",
+      "description": "释放当前租用的移动真机回设备池，并按任务成败更新熔断计数（连续失败达阈值时自动冷却隔离故障机）",
+      "keywords": [
+        "pool",
+        "release",
+        "unlock",
+        "return",
+        "quarantine",
+        "circuit_breaker",
+        "归还手机",
+        "释放设备池手机",
+        "释放租约",
+        "异常隔离"
+      ],
+      "fields": [
+        {
+          "name": "pool",
+          "display_name": "设备池名称 (留空自动复用)",
+          "intrinsic_type": "String",
+          "group": "归还目标",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "default",
+            "android_farm",
+            "ios_farm"
+          ],
+          "description": "留空时自动复用最近一次 MobilePoolAcquire 的设备池名"
+        },
+        {
+          "name": "lease_id",
+          "display_name": "租约 ID (留空自动复用)",
+          "intrinsic_type": "String",
+          "group": "归还目标",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            ""
+          ],
+          "description": "留空时自动读取上下文 last_mobile_lease_id"
+        },
+        {
+          "name": "device",
+          "display_name": "设备地址 (可选回退)",
+          "intrinsic_type": "String",
+          "group": "归还目标",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            ""
+          ],
+          "description": "无租约 ID 时可按设备地址回退释放"
+        },
+        {
+          "name": "outcome",
+          "display_name": "任务执行结果",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "熔断反馈",
+          "default_type": "string",
+          "default_value": "success",
+          "presets": [
+            "success",
+            "failed",
+            "quarantine"
+          ],
+          "description": "success(清零失败计数并回归空闲) | failed(累加失败次数并在达阈值时熔断) | quarantine(立即隔离冷却)"
+        },
+        {
+          "name": "reason",
+          "display_name": "失败或隔离原因 (可选)",
+          "intrinsic_type": "String",
+          "group": "熔断反馈",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            ""
+          ],
+          "description": "可选记录本次任务失败或隔离诊断信息"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "pool_release",
+          "presets": [
+            "pool_release"
+          ],
+          "description": "存储释放与熔断状态 JSON 的上下文变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "释放设备池手机",
+        "归还手机到设备池",
+        "归还真机租约",
+        "标记故障手机隔离",
+        "釋放裝置池手機",
+        "release mobile device to pool",
+        "return leased mobile device",
+        "quarantine failing mobile device",
+        "スマホをプールへ返却",
+        "기기 풀로 스마트폰 반환",
+        "Mobilgerät an Pool zurückgeben",
+        "libérer l'appareil mobile du pool"
+      ]
+    },
+    {
+      "tag": "MobileEvidenceBundle",
+      "display_name": "真机现场取证打包 (Mobile Evidence Bundle)",
+      "icon": "🧾",
+      "platforms": "Android / iOS",
+      "description": "一键留存真机异常或业务关键节点完整现场包（屏幕截图 PNG、UI 控件树 XML、可选本地 OCR 文本、真机健康体检与设备池快照），支撑 7x24h 排障与风控审计",
+      "keywords": [
+        "evidence",
+        "audit",
+        "bundle",
+        "snapshot",
+        "debug",
+        "incident",
+        "forensics",
+        "现场取证",
+        "异常留证",
+        "排障打包",
+        "故障现场"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备 / 连接地址",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "取证目标",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto",
+            "wda://127.0.0.1:8100",
+            "hid://COM3?screen=window:AirPlay"
+          ],
+          "description": "待取证设备地址（支持 Android ADB、iOS WDA 与 iOS HID URI）"
+        },
+        {
+          "name": "output_dir",
+          "display_name": "取证包保存目录 (可选)",
+          "intrinsic_type": "String",
+          "group": "取证目标",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            ""
+          ],
+          "description": "留空默认保存至 ~/.xy-app/mobile_evidence/evidence_<label>_<ts>/"
+        },
+        {
+          "name": "label",
+          "display_name": "事件标签",
+          "intrinsic_type": "String",
+          "group": "审计信息",
+          "default_type": "string",
+          "default_value": "incident",
+          "presets": [
+            "incident",
+            "order_fail",
+            "checkpoint"
+          ],
+          "description": "用于命名取证目录的简短标签（支持中英文、数字、下划线与短横线）"
+        },
+        {
+          "name": "reason",
+          "display_name": "异常原因 / 审计备注",
+          "intrinsic_type": "String",
+          "group": "审计信息",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            ""
+          ],
+          "description": "写入 evidence_manifest.json 的异常原因或业务订单上下文"
+        },
+        {
+          "name": "include_ui_xml",
+          "display_name": "保存 UI 控件树 XML",
+          "intrinsic_type": "boolean",
+          "group": "采集内容",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "在 Android / iOS WDA 设备上同步保存 ui_hierarchy.xml（iOS HID 自动安全跳过）"
+        },
+        {
+          "name": "include_ocr",
+          "display_name": "附加本地 OCR 识别文本",
+          "intrinsic_type": "boolean",
+          "group": "采集内容",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "对截图执行本地 OCR 并保存 ocr_lines.json"
+        },
+        {
+          "name": "include_preflight",
+          "display_name": "附加真机环境体检快照",
+          "intrinsic_type": "boolean",
+          "group": "采集内容",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "同步保存电量、温度、亮屏锁屏与前台应用状态至 preflight.json"
+        },
+        {
+          "name": "pool",
+          "display_name": "附加设备池状态快照 (可选)",
+          "intrinsic_type": "String",
+          "group": "采集内容",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "default"
+          ],
+          "description": "填写设备池名称时同步导出 pool_status.json"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "报告输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "evidence_bundle",
+          "presets": [
+            "evidence_bundle"
+          ],
+          "description": "存储取证包报告 JSON 的上下文变量名，主返回值直接为取证目录路径"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "真机现场取证打包",
+        "保存手机异常现场包",
+        "打包手机故障截图与控件树",
+        "导出真机排障审计包",
+        "真機現場取證打包",
+        "capture mobile evidence bundle",
+        "save mobile failure snapshot",
+        "export mobile diagnostic bundle",
+        "実機障害証跡パック作成",
+        "모바일 장애 증거 패키지 저장",
+        "Mobilgerät-Fehlerpaket erfassen",
+        "capturer le dossier de preuves mobile"
+      ]
+    },
+    {
+      "tag": "MobileDeviceGuard",
+      "display_name": "真机长驻守护与自愈 (Mobile Device Guard)",
+      "icon": "🛡️",
+      "platforms": "Android / iOS",
+      "description": "7x24h Android/iOS 真机巡检守护：ADB/WDA 断线自愈重连、安全亮屏解锁、前台 App 防闪退拉起与电池监控",
+      "keywords": [
+        "guard",
+        "daemon",
+        "keepalive",
+        "watchdog",
+        "wakeup",
+        "stayon",
+        "长驻守护",
+        "设备保活",
+        "亮屏",
+        "防闪退",
+        "自愈",
+        "闲鱼守护",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "守护目标",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标真机序列号或调试地址"
+        },
+        {
+          "name": "reconnect_address",
+          "display_name": "断线重连地址 (可选 IP:Port)",
+          "intrinsic_type": "String",
+          "group": "断线自愈",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "192.168.1.100:5555"
+          ],
+          "description": "无线调试真机脱机时自动重连的 IP:Port 地址"
+        },
+        {
+          "name": "auto_restart_adb",
+          "display_name": "脱机自动重启 ADB 服务",
+          "intrinsic_type": "boolean",
+          "group": "断线自愈",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "重连仍失败时自动重启本地 ADB 服务执行深度自愈"
+        },
+        {
+          "name": "ensure_awake",
+          "display_name": "息屏自动安全唤醒",
+          "intrinsic_type": "boolean",
+          "group": "屏幕与保活",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "仅在屏幕熄灭时发送 KEYCODE_WAKEUP (224)，不会误熄亮屏设备"
+        },
+        {
+          "name": "keep_screen_on",
+          "display_name": "USB 充电常亮保活",
+          "intrinsic_type": "boolean",
+          "group": "屏幕与保活",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "启用 svc power stayon usb 防止 USB 挂机期间自动锁屏休眠"
+        },
+        {
+          "name": "unlock_swipe",
+          "display_name": "锁屏自动上滑解锁",
+          "intrinsic_type": "boolean",
+          "group": "屏幕与保活",
+          "default_type": "boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "检测到无密码锁屏界面时自动上滑进入桌面"
+        },
+        {
+          "name": "watch_package",
+          "display_name": "前台守护应用包名 (防闪退)",
+          "intrinsic_type": "String",
+          "group": "应用守护",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "com.taobao.idlefish",
+            "com.tencent.mm"
+          ],
+          "description": "检测到该应用不在前台（闪退/切后台/弹窗覆盖）时自动拉回前台"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "device_guard_state",
+          "presets": [
+            "device_guard_state"
+          ],
+          "description": "存储完整健康状态 JSON（含电量、温度、前台包名、恢复状态）的变量名"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "真机长驻守护",
+        "手机保活巡检",
+        "自动亮屏防休眠",
+        "App防闪退拉起",
+        "设备掉线自愈重连",
+        "真機長駐守護",
+        "mobile device guard",
+        "android daemon watchdog",
+        "keep phone awake and relaunch app",
+        "端末常駐ガード",
+        "기기 상시 감시",
+        "Gerätewächter & Selbstheilung",
+        "garde d'appareil mobile 24/7"
+      ],
+      "header_toolbar": [
+        {
+          "id": "scan_devices",
+          "label": "扫描真机与串口",
+          "icon": "📱",
+          "tooltip": "探测已连接的 Android ADB 设备、本地 iOS WDA 端口与 USB HID 串口，并自动填入首选设备"
+        },
+        {
+          "id": "run_preflight",
+          "label": "一键真机体检",
+          "icon": "🩺",
+          "tooltip": "对当前目标设备执行非破坏性环境体检（连通性、ADBKeyboard/WDA/HID 链路、画面捕获、电量与前台状态）"
+        }
+      ]
+    },
+    {
+      "tag": "MobileNotifications",
+      "display_name": "监听系统通知栏消息 (Mobile Notifications)",
+      "icon": "🔔",
+      "platforms": "Android",
+      "description": "低功耗读取并过滤安卓通知栏消息（支持按闲鱼等包名、订单关键字正则与时间戳水位增量拉取）",
+      "keywords": [
+        "notification",
+        "notifications",
+        "push",
+        "alert",
+        "order",
+        "watch",
+        "通知栏",
+        "监听通知",
+        "订单提醒",
+        "闲鱼订单",
+        "android"
+      ],
+      "fields": [
+        {
+          "name": "device",
+          "display_name": "目标设备",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "通知筛选",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto"
+          ],
+          "description": "目标设备序列号或端口"
+        },
+        {
+          "name": "package_name",
+          "display_name": "筛选应用包名 (可选)",
+          "intrinsic_type": "String",
+          "group": "通知筛选",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "com.taobao.idlefish",
+            "com.tencent.mm",
+            ""
+          ],
+          "description": "仅保留指定应用的通知（如闲鱼 com.taobao.idlefish）；留空返回全部"
+        },
+        {
+          "name": "keyword",
+          "display_name": "关键字 / 正则过滤 (可选)",
+          "intrinsic_type": "String",
+          "group": "通知筛选",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "",
+            "付款|新订单|拍下|发货",
+            "消息"
+          ],
+          "description": "按关键字或正则匹配通知标题与正文"
+        },
+        {
+          "name": "since_timestamp_ms",
+          "display_name": "起始时间戳水位 (ms，0 全量)",
+          "intrinsic_type": "number",
+          "group": "增量水位",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "${latest_notification_time}"
+          ],
+          "description": "仅返回发送时间晚于该时间戳的新通知，避免重复触发旧订单"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出结果",
+          "default_type": "string",
+          "default_value": "mobile_notifications",
+          "presets": [
+            "mobile_notifications"
+          ],
+          "description": "存储通知列表 JSON 的变量名（同时写入 notification_count、has_new_notifications、latest_notification_time）"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "读取手机通知栏",
+        "监听闲鱼订单通知",
+        "获取系统推送消息",
+        "增量拉取通知栏",
+        "讀取手機通知欄",
+        "get mobile notifications",
+        "watch android notifications",
+        "read notification bar",
+        "通知バー取得",
+        "알림창 읽기",
+        "Android-Benachrichtigungen lesen",
+        "lire notifications mobile"
       ]
     },
     {
       "tag": "MobileClipboard",
       "display_name": "剪贴板操作 (Mobile Clipboard)",
       "icon": "📋",
-      "platforms": "Android",
+      "platforms": "Android / iOS",
       "description": "读取或设置手机与模拟器的系统剪贴板文本内容",
       "keywords": [
         "clipboard",
@@ -1229,7 +2903,7 @@
       "tag": "MobileOrientation",
       "display_name": "屏幕方向切换 (Set Orientation)",
       "icon": "🔄",
-      "platforms": "Android",
+      "platforms": "Android / iOS",
       "description": "设置或切换移动设备与模拟器的屏幕显示方向（横屏/竖屏/自动旋转）",
       "keywords": [
         "orientation",
@@ -1423,11 +3097,14 @@
             "BACK",
             "HOME",
             "APP_SWITCH",
+            "WAKEUP",
+            "SLEEP",
             "POWER",
             "VOLUME_UP",
             "VOLUME_DOWN",
             "ENTER",
-            "DEL"
+            "DEL",
+            "PASTE"
           ],
           "description": "系统按键枚举代码（如 BACK=返回, HOME=主页, APP_SWITCH=多任务列表）或整数键值"
         }

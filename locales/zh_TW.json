@@ -114,6 +114,46 @@
     "SimctlPower": {
       "display_name": "iOS 模擬器電源控制 (Simulator Power)",
       "description": "在 Mac 電腦上喚醒啟動或關閉休眠 iOS 蘋果模擬器"
+    },
+    "MobileFindElement": {
+      "display_name": "查找 UI 元素與提取文本 (Find UI Element)",
+      "description": "按包含文本/精確文本/ID/描述/正則查找介面控件並提取文本與中心座標，未找到不中斷流程"
+    },
+    "MobileWaitElement": {
+      "display_name": "等待 UI 元素出現或消失 (Wait UI Element)",
+      "description": "帶逾時輪詢等待手機介面中指定文本或控件出現或消失"
+    },
+    "MobileDeviceGuard": {
+      "display_name": "真機長駐守護與自癒 (Mobile Device Guard)",
+      "description": "7x24h 真機巡檢守護：ADB 斷線自癒重連、安全亮屏保活、解鎖、前景 App 防閃退拉起與電池溫度監控"
+    },
+    "MobileNotifications": {
+      "display_name": "監聽系統通知欄訊息 (Mobile Notifications)",
+      "description": "低功耗讀取並過濾安卓通知欄訊息，支援按應用包名、關鍵字正則與時間戳增量拉取"
+    },
+    "MobileVisualTap": {
+      "display_name": "視覺識別並點擊文字 (Mobile Visual OCR Tap)",
+      "description": "一步完成零落盤截屏、本地 OCR 找字、像素到真機邏輯座標自動換算並點擊"
+    },
+    "MobilePreflightCheck": {
+      "display_name": "真機環境一鍵體檢 (Mobile Preflight Check)",
+      "description": "非破壞性檢查 Android ADB / iOS WDA / iOS 免簽名 HID 設備連通性、輸入環境與畫面捕獲狀態"
+    },
+    "MobilePoolManage": {
+      "display_name": "管理行動裝置池 (Mobile Pool Manage)",
+      "description": "管理跨端 Android/iOS 多機矩陣裝置池：自動掃描同步、業務標籤分組、批次健康巡檢與熔斷隔離恢復"
+    },
+    "MobilePoolAcquire": {
+      "display_name": "申請裝置池空閒手機 (Mobile Pool Acquire)",
+      "description": "依平台與標籤從裝置池原子租用空閒健康真機（支援租約逾時自動回收與並發防衝突），直接回傳可用裝置位址"
+    },
+    "MobilePoolRelease": {
+      "display_name": "歸還裝置池手機 (Mobile Pool Release)",
+      "description": "歸還已租用的行動真機回裝置池，並依任務成敗更新熔斷計數與異常冷卻隔離狀態"
+    },
+    "MobileEvidenceBundle": {
+      "display_name": "真機現場取證打包 (Mobile Evidence Bundle)",
+      "description": "一鍵保存截圖、UI 控件樹、可選 OCR 文字、環境體檢與裝置池快照，用於 7x24h 異常排查與稽核留證"
     }
   }
 }

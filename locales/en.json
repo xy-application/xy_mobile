@@ -114,6 +114,46 @@
     "SimctlPower": {
       "display_name": "iOS Simulator Power Control",
       "description": "Boot or shutdown target iOS simulator instance on macOS host"
+    },
+    "MobileFindElement": {
+      "display_name": "Find UI Element & Extract Text",
+      "description": "Query UI hierarchy nodes by text, substring, regex, content-desc, or resource ID without failing on miss"
+    },
+    "MobileWaitElement": {
+      "display_name": "Wait UI Element Appear/Disappear",
+      "description": "Poll UI hierarchy with timeout until a target element appears or disappears"
+    },
+    "MobileDeviceGuard": {
+      "display_name": "Mobile Device Guard & Self-Heal",
+      "description": "24/7 real-device watchdog: ADB self-healing reconnect, safe screen wake, keep-awake, foreground app relaunch, and battery telemetry"
+    },
+    "MobileNotifications": {
+      "display_name": "Watch Android Notifications",
+      "description": "Low-power polling of Android status-bar notifications with package, keyword regex, and timestamp watermark filtering"
+    },
+    "MobileVisualTap": {
+      "display_name": "Mobile Visual OCR Tap",
+      "description": "Zero-disk screencap + local OCR + automatic pixel-to-logical coordinate scaling + tap across Android, iOS WDA, and iOS HID"
+    },
+    "MobilePreflightCheck": {
+      "display_name": "Mobile Device Preflight Check",
+      "description": "Non-destructive readiness diagnostics for Android ADB, iOS WDA, and iOS HID bridges with actionable fix hints"
+    },
+    "MobilePoolManage": {
+      "display_name": "Manage Mobile Device Pool",
+      "description": "Manage heterogeneous Android/iOS device pools: auto-discovery sync, business tag grouping, batch health sweeps, and circuit-breaker recovery"
+    },
+    "MobilePoolAcquire": {
+      "display_name": "Acquire Mobile Device from Pool",
+      "description": "Atomically lease an idle healthy device matching platform and tags with TTL auto-reclaim and concurrency safety"
+    },
+    "MobilePoolRelease": {
+      "display_name": "Release Mobile Device to Pool",
+      "description": "Return a leased device to its pool and update circuit-breaker quarantine accounting based on task outcome"
+    },
+    "MobileEvidenceBundle": {
+      "display_name": "Mobile Evidence Bundle",
+      "description": "Capture an atomic diagnostic bundle (screenshot, UI XML, optional OCR text, preflight telemetry, and pool snapshot) for 24/7 audit and debugging"
     }
   }
 }

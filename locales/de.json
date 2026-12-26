@@ -114,6 +114,46 @@
     "SimctlPower": {
       "display_name": "iOS-Simulator Stromsteuerung",
       "description": "Startet oder fährt den iOS-Simulator auf dem macOS-Host herunter"
+    },
+    "MobileFindElement": {
+      "display_name": "UI-Element suchen & Text extrahieren",
+      "description": "Sucht UI-Knoten nach Text, Regex, ID oder Beschreibung und extrahiert Text und Koordinaten ohne Abbruch"
+    },
+    "MobileWaitElement": {
+      "display_name": "Auf UI-Element warten",
+      "description": "Wartet mit Timeout, bis ein UI-Element erscheint oder verschwindet"
+    },
+    "MobileDeviceGuard": {
+      "display_name": "Gerätewächter & Selbstheilung",
+      "description": "24/7-Überwachung: ADB-Wiederverbindung, sicheres Aufwecken, Wachhalten, App-Neustart und Akku-Telemetrie"
+    },
+    "MobileNotifications": {
+      "display_name": "Android-Benachrichtigungen überwachen",
+      "description": "Liest und filtert Android-Benachrichtigungen nach Paket, Schlüsselwort-Regex und Zeitstempel"
+    },
+    "MobileVisualTap": {
+      "display_name": "Visueller OCR-Klick mobil",
+      "description": "Screenshot im Speicher, lokales OCR und automatische Koordinatenskalierung zum Tippen auf Android, iOS WDA und iOS HID"
+    },
+    "MobilePreflightCheck": {
+      "display_name": "Mobilgerät-Umgebungsprüfung",
+      "description": "Prüft Android ADB-, iOS WDA- und iOS HID-Verbindungen, Eingabeumgebung und Bildschirmaufnahme samt Lösungshinweisen"
+    },
+    "MobilePoolManage": {
+      "display_name": "Mobilgeräte-Pool verwalten",
+      "description": "Verwaltet gemischte Android/iOS-Gerätepools mit automatischer Erkennung, Tag-Gruppierung, Gesundheitsprüfung und Quarantäne-Reset"
+    },
+    "MobilePoolAcquire": {
+      "display_name": "Freies Mobilgerät aus Pool anfordern",
+      "description": "Reserviert atomar ein freies, gesundes Gerät nach Plattform und Tags mit automatischer Lease-Ablaufzeit"
+    },
+    "MobilePoolRelease": {
+      "display_name": "Mobilgerät an Pool zurückgeben",
+      "description": "Gibt ein reserviertes Gerät frei und aktualisiert den Circuit-Breaker-Quarantänestatus anhand des Aufgabenergebnisses"
+    },
+    "MobileEvidenceBundle": {
+      "display_name": "Mobilgerät-Fehlerpaket erfassen",
+      "description": "Erfasst Screenshot, UI-XML, optionales OCR, Geräte-Diagnose und Pool-Snapshot in einem prüfbaren Fehlerpaket"
     }
   }
 }

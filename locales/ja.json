@@ -114,6 +114,46 @@
     "SimctlPower": {
       "display_name": "iOSシミュレータ電源操作",
       "description": "macOSホスト上で対象iOSシミュレータの起動・終了を制御します"
+    },
+    "MobileFindElement": {
+      "display_name": "UI要素検索とテキスト抽出",
+      "description": "テキスト・正規表現・ID・説明でUI要素を検索しテキストと座標を抽出します（未検出でも中断しません）"
+    },
+    "MobileWaitElement": {
+      "display_name": "UI要素の出現・消失待機",
+      "description": "指定したUI要素が出現または消失するまでタイムアウト付きでポーリング待機します"
+    },
+    "MobileDeviceGuard": {
+      "display_name": "実機常駐ガード・自動復旧",
+      "description": "24時間実機監視：ADB切断自動復旧、安全画面起動、スリープ防止、前景アプリ自動再起動、バッテリー温度監視"
+    },
+    "MobileNotifications": {
+      "display_name": "通知バー監視",
+      "description": "パッケージ名・キーワード正規表現・タイムスタンプ指定でAndroid通知を低負荷取得します"
+    },
+    "MobileVisualTap": {
+      "display_name": "画面OCR文字認識タップ",
+      "description": "ゼロディスク画面取得＋ローカルOCR＋論理座標自動スケーリングでAndroid/iOS WDA/iOS HIDの文字を直接タップします"
+    },
+    "MobilePreflightCheck": {
+      "display_name": "実機環境事前診断",
+      "description": "Android ADB / iOS WDA / iOS HID の接続・入力・画面取得・バッテリー状態を非破壊で診断します"
+    },
+    "MobilePoolManage": {
+      "display_name": "モバイルデバイスプール管理",
+      "description": "Android/iOS 混在デバイスプールの同期・タグ管理・一括ヘルスチェック・サーキットブレーカー復旧を行います"
+    },
+    "MobilePoolAcquire": {
+      "display_name": "プールから空きスマホを確保",
+      "description": "プラットフォームとタグ条件に一致する空き実機を排他リースし、下流アクションで使える端末アドレスを返します"
+    },
+    "MobilePoolRelease": {
+      "display_name": "スマホをプールへ返却",
+      "description": "リース中の実機をプールへ返却し、タスク成否に応じて連続失敗による自動隔離を制御します"
+    },
+    "MobileEvidenceBundle": {
+      "display_name": "実機障害証跡パック作成",
+      "description": "スクリーンショット・UI階層XML・OCR結果・環境診断・プール状態を一括保存し、24時間運用の障害解析を支援します"
     }
   }
 }
