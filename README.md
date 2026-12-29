@@ -1,6 +1,6 @@
 # 📱 移动端与模拟器自动化套件 (Mobile & Emulator Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.57.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.57.1-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Mobile-green.svg)](#)
 [![Platforms](https://img.shields.io/badge/platform-Android%20%7C%20iOS-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)

@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_mobile",
   "name": "手机与安卓模拟器 (Mobile & Emulator)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Mobile",
   "group_icon": "📱",
   "description": "提供连接雷电/MuMu等模拟器与真机、屏幕点击、滑动翻页、文字输入、极速截屏与 App 安装管理等功能",
